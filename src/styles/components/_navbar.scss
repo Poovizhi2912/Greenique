@@ -1,0 +1,47 @@
+.nav-bar-wrapper {
+  position: sticky;
+  height: 60px;
+  width: 100vw;
+  top: 0;
+  padding: 15px;
+  border-bottom: 1px solid green;
+
+  .nav-bar-container {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    a {
+      color: black;
+      height: 45px;
+      &:hover {
+        border-bottom: 4px solid green;
+      }
+    }
+  }
+  .right-side-container {
+    position: absolute;
+    right: 0;
+    display: flex;
+    justify-content: end;
+    gap: 15px;
+    align-items: center;
+    cursor: pointer;
+    div {
+      padding: 5px;
+      &:last-child {
+        padding: 5px;
+        display: flex;
+        align-items: center;
+        background-color: green;
+        color: white;
+        gap: 5px;
+        border-radius: 5px;
+      }
+      &:hover {
+        border: 2px solid green;
+        border-radius: 5px;
+      }
+    }
+  }
+}

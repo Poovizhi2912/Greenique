@@ -1,0 +1,35 @@
+.myaccount-wrapper {
+  width: 250px;
+  padding: 2px;
+  height: 450px;
+  z-index: 60;
+  cursor: pointer;
+  .myaccount-container {
+    background-color: rgb(230, 225, 225);
+    height: 350px;
+    .heading {
+    }
+    .list-details-container {
+      display: flex;
+      gap: 5px;
+      padding: 6px 10px;
+      &:last-child {
+        // background-color: red;
+        color: rgb(255, 85, 85);
+      }
+      .list-name {
+        color: grey;
+      }
+    }
+    .list-details-container-active {
+      display: flex;
+      gap: 5px;
+      padding: 6px 10px;
+      border-left: 6px solid green;
+      background-color: white;
+      .list-name {
+        color: rgb(85, 255, 85);
+      }
+    }
+  }
+}

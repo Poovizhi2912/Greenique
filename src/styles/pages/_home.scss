@@ -1,0 +1,44 @@
+.home-page-wrapper {
+  height: 450px;
+  background-color: #f5f5f580;
+  .home-page-container {
+    display: flex;
+    gap: 80px;
+    .left-container {
+      padding: 68px 43px;
+      .welcome-note {
+        font-size: 16px;
+        font-weight: 500;
+        color: #3d3d3d;
+      }
+      button {
+        background-color: #46a358;
+        color: #ffffff;
+        border-radius: 6px;
+        margin-top: 24px;
+      }
+      p {
+        font-size: 14px;
+        color: #727272;
+        font-weight: 400;
+      }
+    }
+    .image-container {
+      display: flex;
+      justify-content: flex-end;
+      img {
+        &:first-child {
+          height: 135px;
+          width: 150px;
+          position: absolute;
+          bottom: 69px;
+          right: 290px;
+        }
+        &:last-child {
+          height: 450px;
+          width: 450px;
+        }
+      }
+    }
+  }
+}

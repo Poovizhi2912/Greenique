@@ -1,0 +1,50 @@
+.personalinfo-wrapper {
+  .personalinfo-container {
+  }
+  .personal-details-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    .details {
+      display: flex;
+      flex-direction: column;
+      padding: 5px;
+    }
+    label {
+      padding: 5px;
+    }
+    input {
+      height: 40px;
+      width: 417px;
+      border-radius: 3px;
+      border: 1px solid #eaeaea;
+      outline: 1px solid;
+      padding: 5px;
+      &:nth-of-type(4) {
+        width: 4px;
+      }
+    }
+  }
+  .password-container {
+    padding: 5px;
+    .password {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      padding: 5px;
+    }
+    input {
+      height: 40px;
+      width: 417px;
+      border-radius: 3px;
+      border: 1px solid #eaeaea;
+      outline: 1px solid;
+      padding: 5px;
+    }
+  }
+  button {
+    background-color: #46a358;
+    color: #ffffff;
+  }
+}
