@@ -77,11 +77,11 @@
             margin-bottom: 20px;
             color: #3d3d3d;
         }
-        .plant-container {
+        .plant-list-container {
             display: flex;
             gap: 20px;
             flex-wrap: wrap;
-          
+
             .plant-card {
                 background-color: #fbfbfb;
                 padding: 15px;
@@ -92,13 +92,19 @@
                 gap: 10px;
                 cursor: pointer;
                 .plant-image {
-                    height: 120px;
-                    width: 120px;
+                    // height: 120px;
+                    // width: 120px;
+                    background-color: #46a358;
                 }
                 .plant-name {
                     font-size: 16px;
                     font-weight: 500;
                     color: #3d3d3d;
+                }
+                .plant-price {
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: #46a358;
                 }
             }
         }

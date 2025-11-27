@@ -10,6 +10,7 @@ interface CategoryType {
 interface PlantType {
     name: string;
     image: string;
+    price: string;
 }
 const Categories = () => {
     const [categoryList, setCategoryList] = useState<CategoryType[]>([
@@ -23,15 +24,15 @@ const Categories = () => {
         { name: "Gardening", value: "13" },
         { name: "Accessories", value: "18" },
     ]);
-    const [plants,          ] = useState<PlantType[]>([
-        { name: "Aloe Vera", image: AloeveraImage },
-        { name: "Snake Plant", image: SnakePlant },
-        { name: "Peace Lily", image: PeaceLily },
-        { name: "Spider Plant", image: SpiderPlant },
-        { name: "Aloe Vera", image: AloeveraImage },
-        { name: "Snake Plant", image: SnakePlant },
-        { name: "Peace Lily", image: PeaceLily },
-        { name: "Spider Plant", image: SpiderPlant },
+    const [plants] = useState<PlantType[]>([
+        { name: "Aloe Vera", image: AloeveraImage, price: "$169.0" },
+        { name: "Snake Plant", image: SnakePlant, price: "$169.0" },
+        { name: "Peace Lily", image: PeaceLily, price: "$169.0" },
+        { name: "Spider Plant", image: SpiderPlant, price: "$169.0" },
+        { name: "Aloe Vera", image: AloeveraImage, price: "$169.0" },
+        { name: "Snake Plant", image: SnakePlant, price: "$169.0" },
+        { name: "Peace Lily", image: PeaceLily, price: "$169.0" },
+        { name: "Spider Plant", image: SpiderPlant, price: "$169.0" },
     ]);
     // const [selectedCategory, setSelectedCategory] = useState<CategoryType>();
     return (
@@ -52,12 +53,13 @@ const Categories = () => {
                 </div>
             </div>
             <div className="plant-wrapper">
-                <h3 className="plant-header">Popular Plants</h3>
+                {/* <h3 className="plant-header">Popular Plants</h3>  // Navbar*/}
                 <div className="plant-list-container">
                     {plants.map((plant) => (
                         <div className="plant-card">
-                            <img src={plant.image} alt={plant.name} />
+                            <img src={plant.image} alt={plant.name} className="plant-image" />
                             <div className="plant-name">{plant.name}</div>
+                            <div className="plant-price">{plant.price}</div>
                         </div>
                     ))}
                 </div>
