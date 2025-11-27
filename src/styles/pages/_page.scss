@@ -1,43 +1,38 @@
-* {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-}
 .main-container {
-  height: 450px;
-  width: 500px;
-  border-bottom: 6px solid green;
-  z-index: 50;
-  background-color: whitesmoke;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  .clear-icon {
+    height: 450px;
+    width: 500px;
+    border-bottom: 6px solid green;
+    z-index: 50;
+    background-color: whitesmoke;
     display: flex;
-    justify-content: end;
-    p {
-      height: 30px;
-      width: 30px;
-    }
-  }
-  .selected-state-container {
-    display: flex;
-    gap: 15px;
+    flex-direction: column;
     justify-content: center;
-    cursor: pointer;
-    .selected-state {
-      font-weight: 500;
-      font-size: 18px;
+    .clear-icon {
+        display: flex;
+        justify-content: end;
+        p {
+            height: 30px;
+            width: 30px;
+        }
     }
-    .login {
-      font-weight: 500;
-      font-size: 18px;
-      color: green;
+    .selected-state-container {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        cursor: pointer;
+        .selected-state {
+            font-weight: 500;
+            font-size: 18px;
+        }
+        .login {
+            font-weight: 500;
+            font-size: 18px;
+            color: green;
+        }
+        .register {
+            font-weight: 500;
+            font-size: 18px;
+            color: green;
+        }
     }
-    .register {
-      font-weight: 500;
-      font-size: 18px;
-      color: green;
-    }
-  }
 }
