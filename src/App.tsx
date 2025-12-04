@@ -1,4 +1,5 @@
 import Categories from "./components/Categories";
+import Footer from "./components/Footer";
 import Navbar from "./components/layout/Navbar";
 import LoadMoreConainer from "./components/LoadMoreConainer";
 // import PersonalInfo from "./components/layout/PersonalInfo";
@@ -19,6 +20,7 @@ function App() {
       <Home />
       <Categories />
       <LoadMoreConainer />
+      <Footer/>
     </div>
   );
 }

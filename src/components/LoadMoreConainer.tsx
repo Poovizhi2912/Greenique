@@ -5,6 +5,7 @@ import Lotus from "../assets/images/image 12-1.png";
 
 import { useState } from "react";
 import type { PlantType } from "../plantTypes";
+import { GardenCare } from "../assets/icons/Icons";
 export default function LoadMoreConainer() {
   const [plants] = useState<PlantType[]>([
     {
