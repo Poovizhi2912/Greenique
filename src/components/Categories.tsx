@@ -1,19 +1,12 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import AloeveraImage from "../assets/images/image 1.png";
 import SnakePlant from "../assets/images/image 2.png";
 import PeaceLily from "../assets/images/image 7.png";
 import SpiderPlant from "../assets/images/image 8.png";
-interface CategoryType {
-    name: string;
-    value: string;
-}
-interface PlantType {
-    name: string;
-    image: string;
-    price: string;
-}
+import type { CategoryType, PlantType } from "../plantTypes";
+
 const Categories = () => {
-    const [categoryList, setCategoryList] = useState<CategoryType[]>([
+    const [categoryList] = useState<CategoryType[]>([
         { name: "House Plants", value: "33" },
         { name: "Potter Plants", value: "12" },
         { name: "Seeds", value: "65" },
@@ -25,22 +18,21 @@ const Categories = () => {
         { name: "Accessories", value: "18" },
     ]);
     const [plants] = useState<PlantType[]>([
-        { name: "Aloe Vera", image: AloeveraImage, price: "$169.0" },
-        { name: "Snake Plant", image: SnakePlant, price: "$169.0" },
-        { name: "Peace Lily", image: PeaceLily, price: "$169.0" },
-        { name: "Spider Plant", image: SpiderPlant, price: "$169.0" },
-        { name: "Aloe Vera", image: AloeveraImage, price: "$169.0" },
-        { name: "Snake Plant", image: SnakePlant, price: "$169.0" },
-        { name: "Peace Lily", image: PeaceLily, price: "$169.0" },
-        { name: "Spider Plant", image: SpiderPlant, price: "$169.0" },
+        { name: "Aloe Vera", image: AloeveraImage, price: "159.00" },
+        { name: "Snake Plant", image: SnakePlant, price: "159.00" },
+        { name: "Peace Lily", image: PeaceLily, price: "159.00" },
+        { name: "Spider Plant", image: SpiderPlant, price: "159.00" },
+        { name: "Aloe Vera", image: AloeveraImage, price: "159.00" },
+        { name: "Snake Plant", image: SnakePlant, price: "159.00" },
+        { name: "Peace Lily", image: PeaceLily, price: "159.00" },
+        { name: "Spider Plant", image: SpiderPlant, price: "159.00" },
     ]);
-    // const [selectedCategory, setSelectedCategory] = useState<CategoryType>();
     return (
         <div className="plant-categories-container">
             <div className="categories-wrapper">
                 <h3 className="category-header">Categories</h3>
-                {categoryList.map((val) => (
-                    <div className="list-container">
+                {categoryList.map((val, i) => (
+                    <div className="list-container" key={i}>
                         <div className="category-name">{val.name}</div>
                         <div className="noof-value">{`(${val.value})`}</div>
                     </div>
@@ -53,13 +45,13 @@ const Categories = () => {
                 </div>
             </div>
             <div className="plant-wrapper">
-                {/* <h3 className="plant-header">Popular Plants</h3>  // Navbar*/}
+                <h3 className="plant-header">Popular Plants</h3>
                 <div className="plant-list-container">
-                    {plants.map((plant) => (
-                        <div className="plant-card">
-                            <img src={plant.image} alt={plant.name} className="plant-image" />
+                    {plants.map((plant, i) => (
+                        <div className="plant-card" key={i}>
+                            <img src={plant.image} alt={plant.name} />
                             <div className="plant-name">{plant.name}</div>
-                            <div className="plant-price">{plant.price}</div>
+                            <div className="plant-price">${plant.price}</div>
                         </div>
                     ))}
                 </div>
