@@ -1,63 +1,72 @@
-import { useState } from "react";
-import AloeveraImage from "../assets/images/image 1.png";
-import SnakePlant from "../assets/images/image 2.png";
-import PeaceLily from "../assets/images/image 7.png";
-import SpiderPlant from "../assets/images/image 8.png";
-import type { CategoryType, PlantType } from "../plantTypes";
+import { useMemo, useState } from "react";
+import { CartIcon } from "../assets/icons/Icons";
+import {
+  CATEGORY_META,
+  filterProductsByCategory,
+  getCategoryCounts,
+  type ProductCategory,
+} from "../products";
+import { useNavigationState } from "../store";
 
 const Categories = () => {
-    const [categoryList] = useState<CategoryType[]>([
-        { name: "House Plants", value: "33" },
-        { name: "Potter Plants", value: "12" },
-        { name: "Seeds", value: "65" },
-        { name: "Small Plants", value: "39" },
-        { name: "Big Plants", value: "23" },
-        { name: "Succulents", value: "17" },
-        { name: "Trerrariums", value: "19" },
-        { name: "Gardening", value: "13" },
-        { name: "Accessories", value: "18" },
-    ]);
-    const [plants] = useState<PlantType[]>([
-        { name: "Aloe Vera", image: AloeveraImage, price: "159.00" },
-        { name: "Snake Plant", image: SnakePlant, price: "159.00" },
-        { name: "Peace Lily", image: PeaceLily, price: "159.00" },
-        { name: "Spider Plant", image: SpiderPlant, price: "159.00" },
-        { name: "Aloe Vera", image: AloeveraImage, price: "159.00" },
-        { name: "Snake Plant", image: SnakePlant, price: "159.00" },
-        { name: "Peace Lily", image: PeaceLily, price: "159.00" },
-        { name: "Spider Plant", image: SpiderPlant, price: "159.00" },
-    ]);
-    return (
-        <div className="plant-categories-container">
-            <div className="categories-wrapper">
-                <h3 className="category-header">Categories</h3>
-                {categoryList.map((val, i) => (
-                    <div className="list-container" key={i}>
-                        <div className="category-name">{val.name}</div>
-                        <div className="noof-value">{`(${val.value})`}</div>
-                    </div>
-                ))}
-                <div className="price-wrapper">
-                    <div className="price-header">Price Range</div>
-                    <input type="range" name="" id="" className="range-input" min={0} max={100} />
-                    <div className="price"></div>
-                    <button>Filter</button>
+  const [activeCategory, setActiveCategory] = useState<ProductCategory>("all");
+  const { setCurrentPage } = useNavigationState();
+
+  const counts = useMemo(() => getCategoryCounts(), []);
+  const visibleProducts = useMemo(
+    () => filterProductsByCategory(activeCategory),
+    [activeCategory],
+  );
+
+  return (
+    <section className="home-catalog-section" id="catalog">
+      <div className="plant-categories-container">
+        <aside className="categories-wrapper">
+          <h3 className="category-header">Categories</h3>
+          <ul className="category-list">
+            {CATEGORY_META.map((category) => (
+              <li key={category.slug}>
+                <button
+                  type="button"
+                  className={`list-container ${activeCategory === category.slug ? "active" : ""}`}
+                  onClick={() => setActiveCategory(category.slug)}
+                >
+                  <span className="category-name">{category.name}</span>
+                  <span className="noof-value">({counts[category.slug]})</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </aside>
+
+        <div className="plant-wrapper">
+          <h3 className="plant-header">Popular Plants &amp; Supplies</h3>
+          <div className="plant-list-container">
+            {visibleProducts.map((product) => (
+              <article className="plant-card" key={product.id}>
+                <div className="plant-card-image-wrap">
+                  <img src={product.image} alt={product.name} className="plant-image" />
                 </div>
-            </div>
-            <div className="plant-wrapper">
-                <h3 className="plant-header">Popular Plants</h3>
-                <div className="plant-list-container">
-                    {plants.map((plant, i) => (
-                        <div className="plant-card" key={i}>
-                            <img src={plant.image} alt={plant.name} />
-                            <div className="plant-name">{plant.name}</div>
-                            <div className="plant-price">${plant.price}</div>
-                        </div>
-                    ))}
+                <p className="plant-category-tag">{product.categoryLabel}</p>
+                <h4 className="plant-name">{product.name}</h4>
+                <div className="plant-card-footer">
+                  <span className="plant-price">${product.price.toFixed(2)}</span>
+                  <button
+                    type="button"
+                    className="plant-add-btn"
+                    onClick={() => setCurrentPage("shop")}
+                  >
+                    <CartIcon />
+                    Add
+                  </button>
                 </div>
-            </div>
+              </article>
+            ))}
+          </div>
         </div>
-    );
+      </div>
+    </section>
+  );
 };
 
 export default Categories;

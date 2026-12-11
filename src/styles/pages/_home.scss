@@ -2,51 +2,157 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    background-color: #ffff;
+    justify-content: flex-start;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #ffffff;
 }
+
 .home-page-wrapper {
-    background-color: #f5f5f580;
+    width: 100%;
+    max-width: 1200px;
+    background-color: #f4f7f2;
+    border-radius: 14px;
     display: flex;
-    margin-top: 20px;
+    margin: 24px auto 28px;
+    padding: 40px 48px;
+
     .home-page-container {
+        width: 100%;
         display: flex;
         align-items: center;
-        justify-content: space-around;
+        justify-content: space-between;
+        gap: 40px;
+
         .left-container {
-            flex: 0.5;
+            flex: 1;
+            max-width: 520px;
+
             .welcome-note {
-                font-size: 16px;
-                font-weight: 500;
-                color: #3d3d3d;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #6b7c6e;
             }
+
             .header-note {
-                font-size: 48px;
-                font-weight: 700;
-                margin: 16px 0;
-                color: #3d3d3d;
+                font-size: 46px;
+                line-height: 1.1;
+                font-weight: 800;
+                margin: 16px 0 18px;
+                color: #142217;
+
+                span {
+                    color: #166534;
+                }
             }
+
             .home-description {
-                padding: 5px;
+                padding: 0;
                 font-size: 14px;
                 font-weight: 400;
-                color: #3d3d3d;
-                line-height: 24px;
+                color: #556358;
+                line-height: 1.65;
+                max-width: 440px;
             }
-            button {
-                margin-top: 24px;
+
+            .hero-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-top: 26px;
             }
-            p {
+
+            .hero-btn {
+                padding: 12px 22px;
+                font-weight: 600;
                 font-size: 14px;
-                color: #727272;
-                font-weight: 400;
+                border-radius: 8px;
+                cursor: pointer;
+                border: 1px solid transparent;
+                transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+                &--primary {
+                    background-color: #166534;
+                    color: #ffffff;
+
+                    &:hover {
+                        background-color: #14532d;
+                    }
+                }
+
+                &--secondary {
+                    background-color: #ffffff;
+                    color: #166534;
+                    border-color: #c5d4c8;
+
+                    &:hover {
+                        background-color: #f0f5ee;
+                    }
+                }
             }
         }
+
         .image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
             img {
-                height: 450px;
-                width: 450px;
+                width: 100%;
+                max-width: 480px;
+                height: 320px;
+                object-fit: cover;
+                border-radius: 12px;
             }
         }
+    }
+}
+
+.home-catalog-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 48px;
+    padding: 0 24px;
+}
+
+@media (max-width: 860px) {
+    .home-page-wrapper {
+        padding: 28px 24px;
+        margin-left: 16px;
+        margin-right: 16px;
+        width: auto;
+
+        .home-page-container {
+            flex-direction: column;
+            text-align: center;
+
+            .left-container {
+                max-width: 100%;
+
+                .header-note {
+                    font-size: 34px;
+                }
+
+                .home-description {
+                    max-width: 100%;
+                }
+
+                .hero-actions {
+                    justify-content: center;
+                }
+            }
+
+            .image-container img {
+                max-width: 100%;
+                height: 260px;
+            }
+        }
+    }
+
+    .home-catalog-section {
+        padding: 0 16px;
     }
 }

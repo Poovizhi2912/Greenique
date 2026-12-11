@@ -1,59 +1,140 @@
 .nav-bar-wrapper {
     position: sticky;
-    height: 60px;
-    width: 100vw;
     top: 0;
-    padding: 15px;
-    border-bottom: 1px solid green;
+    z-index: 50;
+    height: 64px;
+    width: 100%;
+    padding: 0 36px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e6ebe3;
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        user-select: none;
+
+        .logo-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background-color: #166534;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #166534;
+        }
+    }
+
     .nav-bar-container {
         display: flex;
-        gap: 30px;
+        gap: 32px;
         align-items: center;
         justify-content: center;
+
+        button,
         a {
-            color: black;
+            background: transparent;
+            border: none;
+            padding: 6px 2px;
+            color: #4b5563;
+            font-size: 14px;
+            font-weight: 500;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
-            &:hover {
-                &::after {
-                    content: "";
-                    position: absolute;
-                    width: 100%;
-                    height: 4px;
-                    bottom: -22px;
-                    left: 0;
-                    background-color: #46a358;
-                    border-radius: 3px;
-                }
-                // border-bottom: 4px solid green;
+            cursor: pointer;
+            transition: color 0.15s ease;
+
+            &:hover,
+            &.active {
+                color: #166534;
+                font-weight: 600;
+            }
+
+            &.active::after,
+            &:hover::after {
+                content: "";
+                position: absolute;
+                width: 100%;
+                height: 3px;
+                bottom: -18px;
+                left: 0;
+                background-color: #166534;
+                border-radius: 3px;
             }
         }
     }
+
     .right-side-container {
         display: flex;
-        justify-content: end;
-        gap: 15px;
+        justify-content: flex-end;
+        gap: 14px;
         align-items: center;
-        cursor: pointer;
-        div {
-            padding: 5px;
-            &:last-child {
-                padding: 5px;
-                display: flex;
-                align-items: center;
-                background-color: green;
-                color: white;
-                gap: 5px;
-                border-radius: 5px;
-            }
+
+        .nav-icon-btn {
+            position: relative;
+            padding: 7px;
+            border-radius: 8px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: #374151;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+
             &:hover {
-                border: 2px solid green;
-                border-radius: 5px;
+                background-color: #f0f5ee;
+                color: #166534;
+            }
+        }
+
+        .nav-cart-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background-color: #166534;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-login-btn {
+            padding: 8px 16px;
+            display: inline-flex;
+            align-items: center;
+            background-color: #166534;
+            color: #ffffff;
+            gap: 6px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+
+            &:hover {
+                background-color: #14532d;
             }
         }
     }

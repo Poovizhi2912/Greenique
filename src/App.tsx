@@ -1,33 +1,37 @@
 import Categories from "./components/Categories";
 import Footer from "./components/Footer";
 import Navbar from "./components/layout/Navbar";
-import LoadMoreConainer from "./components/LoadMoreConainer";
-// import PersonalInfo from "./components/layout/PersonalInfo";
-// import Sidebar from "./components/layout/Sidebar";
+import Checkout from "./pages/Checkout";
 import Home from "./pages/Home";
 import Page from "./pages/Page";
-import { useLoginState } from "./store";
+import PlantCare from "./pages/PlantCare";
+import ShopCart from "./pages/ShopCart";
+import { useLoginState, useNavigationState } from "./store";
 import "./styles/main.scss";
 
 function App() {
-    const { isLoggedIn } = useLoginState();
-    return (
-        <div>
-            <div
-                className="content-container"
-                style={{ backgroundColor: isLoggedIn ? "grey" : "white" }}
-            >
-                <Navbar />
-                {/* <Sidebar />
-      {<PersonalInfo />} */}
-                {isLoggedIn && <Page />}
-                <Home />
-                <Categories />
-                <LoadMoreConainer />
-                <Footer />
-            </div>
-        </div>
-    );
+  const { isLoggedIn } = useLoginState();
+  const { currentPage } = useNavigationState();
+
+  if (isLoggedIn) {
+    return <Page />;
+  }
+
+  return (
+    <div className="content-container">
+      <Navbar />
+      {currentPage === "home" && (
+        <>
+          <Home />
+          <Categories />
+        </>
+      )}
+      {currentPage === "shop" && <ShopCart />}
+      {currentPage === "checkout" && <Checkout />}
+      {currentPage === "plant-care" && <PlantCare />}
+      <Footer />
+    </div>
+  );
 }
 
 export default App;

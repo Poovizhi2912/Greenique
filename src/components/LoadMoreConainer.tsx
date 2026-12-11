@@ -1,7 +1,7 @@
-import SpiderPlant from "../assets/images/image 10.png";
-import AloeveraImage from "../assets/images/image 1.png";
-import PeaceLily from "../assets/images/image 11-1.png";
-import Lotus from "../assets/images/image 12-1.png";
+import SpiderPlant from "../assets/images/pothos-repotting.png";
+import AloeveraImage from "../assets/images/monstera-deliciosa.png";
+import PeaceLily from "../assets/images/snake-plant.png";
+import Lotus from "../assets/images/lotus-bonsai.png";
 
 import { useState } from "react";
 import type { PlantType } from "../plantTypes";
@@ -63,29 +63,7 @@ export default function LoadMoreConainer() {
           </div>
         ))}
       </div>
-      <div className="blogs-wrapper">
-        <div className="blog-header-container">
-          <div className="blog-header">Our Blog Posts</div>
-          <div className="blog-description">
-            We are an online plant shop offering a wide range of cheap and
-            trendy plants.
-          </div>
-        </div>
-
-        <div className="blog-content-wrapper">
-          {blogPlants.map((val) => (
-            <div className="blog-data-container">
-              <img src={val.image} alt="" height={150} width={150} />
-              <div className="blog-content">
-                <div className="time">{val.name}</div>
-                <div className="title">{val.title}</div>
-                <div className="description">{val.description}</div>
-                <div>Read More</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+     
     </div>
   );
 }
