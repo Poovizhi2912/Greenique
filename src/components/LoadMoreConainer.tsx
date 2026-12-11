@@ -1,7 +1,7 @@
-import SpiderPlant from "../assets/images/pothos-repotting.png";
-import AloeveraImage from "../assets/images/monstera-deliciosa.png";
-import PeaceLily from "../assets/images/snake-plant.png";
-import Lotus from "../assets/images/lotus-bonsai.png";
+import SpiderPlant from "../assets/images/indoorPlants/minimalist-oak-plant-stand.jpg";
+import AloeveraImage from "../assets/images/indoorPlants/monstera-two-tone-pot.jpg";
+import PeaceLily from "../assets/images/indoorPlants/philodendron-beige-studio.jpg";
+import Lotus from "../assets/images/indoorPlants/potted-plant-on-table.jpg";
 
 import { useState } from "react";
 import type { PlantType } from "../plantTypes";

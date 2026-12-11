@@ -1,4 +1,4 @@
-import heroImage from "../assets/images/wooden-table-plant.jpeg";
+import heroImage from "../assets/images/indoorPlants/variety-of-plants.jpeg";
 import { useNavigationState } from "../store";
 
 export default function Home() {
@@ -12,7 +12,7 @@ export default function Home() {
     <div className="home-page-wrapper" id="Home">
       <div className="home-page-container">
         <div className="left-container">
-          <div className="welcome-note">WELCOME TO GREEN SHOP</div>
+          <div className="welcome-note">WELCOME TO GREENIQUE</div>
           <p className="header-note">
             LET&apos;S MAKE A
             <br />

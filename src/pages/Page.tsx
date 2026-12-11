@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLoginState } from "../store";
 import Login from "./Login";
 import Register from "./Register";
-import plantImage from "../assets/images/monstera-deliciosa.png";
+import plantImage from "../assets/images/indoorPlants/monstera-two-tone-pot.jpg";
 
 type SelectedType = "Login" | "Register";
 

@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { useNavigationState } from "../store";
-import monsteraImg from "../assets/images/monstera-deliciosa.png";
-import herbImg from "../assets/images/peace-lily.png";
-import wateringImg from "../assets/images/spider-plant.png";
+import monsteraImg from "../assets/images/indoorPlants/monstera-two-tone-pot.jpg";
+import herbImg from "../assets/images/indoorPlants/potted-plant-on-table.jpg";
+import wateringImg from "../assets/images/indoorPlants/minimalist-oak-plant-stand.jpg";
 
 export default function Checkout() {
   const { setCurrentPage } = useNavigationState();

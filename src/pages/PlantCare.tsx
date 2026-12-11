@@ -1,8 +1,8 @@
 import { useState } from "react";
-import monsteraImg from "../assets/images/monstera-deliciosa.png";
-import fiddleImg from "../assets/images/fiddle-leaf-fig.png";
-import herbImg from "../assets/images/peace-lily.png";
-import repottingImg from "../assets/images/pothos-repotting.png";
+import monsteraImg from "../assets/images/indoorPlants/monstera-two-tone-pot.jpg";
+import fiddleImg from "../assets/images/indoorPlants/wooden-table-plant.jpeg";
+import herbImg from "../assets/images/indoorPlants/potted-plant-on-table.jpg";
+import repottingImg from "../assets/images/indoorPlants/minimalist-oak-plant-stand.jpg";
 
 type GuideFilter = "All Guides" | "Tropicals" | "Seeds" | "Repotting";
 
