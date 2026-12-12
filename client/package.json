@@ -14,6 +14,10 @@
     "react-dom": "^19.2.0",
     "zustand": "^5.0.8"
   },
+  "allowScripts": {
+    "esbuild": true,
+    "@parcel/watcher": true
+  },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
     "@types/node": "^24.10.0",

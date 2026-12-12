@@ -23,7 +23,7 @@ GreenShop/
 
 ## Scripts
 
-From the repo root:
+From `client/`:
 
 ```bash
 npm install
@@ -32,7 +32,16 @@ npm run build
 npm run lint
 ```
 
-On npm 11+, **esbuild** and **@parcel/watcher** install scripts are allowlisted in root `package.json` (`allowScripts`). If npm warns about new install scripts after a dependency update, run `npm install-scripts approve <pkg>`.
+Production build output: `client/dist/`.
+
+### Vercel
+
+| Project root | Config |
+|--------------|--------|
+| **Repository root** (default) | Root `vercel.json` runs install/build in `client/` and serves `client/dist`. Root `package.json` defines the `build` script Vercel expects. |
+| **`client` only** | Use `client/vercel.json`; set Root Directory to `client` in the Vercel dashboard. |
+
+On npm 11+, **esbuild** and **@parcel/watcher** install scripts are allowlisted in `client/package.json` (`allowScripts`).
 
 ## Client ↔ server (later)
 
