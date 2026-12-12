@@ -20,7 +20,8 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: "dist",
+    // Repo-root `dist/` — matches root vercel.json outputDirectory: "dist"
+    outDir: path.resolve(__dirname, "../dist"),
     emptyOutDir: true,
   },
 });

@@ -36,10 +36,16 @@ Production build output: `client/dist/`.
 
 ### Vercel
 
-| Project root | Config |
-|--------------|--------|
-| **Repository root** (default) | Root `vercel.json` runs install/build in `client/` and serves `client/dist`. Root `package.json` defines the `build` script Vercel expects. |
-| **`client` only** | Use `client/vercel.json`; set Root Directory to `client` in the Vercel dashboard. |
+Use **repository root** as the Vercel project root (Root Directory **empty** / `.` — not `client`).
+
+In **Project → Settings → Build & Development**:
+
+- **Framework Preset**: Other (or leave default; root `vercel.json` sets `framework: null`)
+- **Root Directory**: empty (repo root)
+- **Build Command**: leave empty so `vercel.json` applies (`npm run build`)
+- **Output Directory**: leave empty so `vercel.json` applies (`dist`), or set exactly **`dist`** — not `client/dist`
+
+Vite writes to **`dist/`** at the repo root; dependencies install under `client/`.
 
 On npm 11+, **esbuild** and **@parcel/watcher** install scripts are allowlisted in `client/package.json` (`allowScripts`).
 
