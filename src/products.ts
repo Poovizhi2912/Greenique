@@ -9,24 +9,6 @@ import embossedLacePlanter from "./assets/images/accessories/embossed-lace-ceram
 import ribbedBeigePot from "./assets/images/accessories/ribbed-beige-ceramic-pot.png";
 import sageRoundPot from "./assets/images/accessories/sage-round-ceramic-pot.png";
 import beigeRoundPlanter from "./assets/images/accessories/beige-round-ceramic-planter.png";
-import diningTablePottedPlant from "./assets/images/indoorPlants/dining-table-potted-plant.jpg";
-import houseplantStrawPotWall from "./assets/images/indoorPlants/houseplant-straw-pot-wall.jpg";
-import plantVaseWallShadow from "./assets/images/indoorPlants/plant-vase-wall-shadow.jpg";
-import pottedFlowersWoodenTable from "./assets/images/indoorPlants/potted-flowers-wooden-table.jpg";
-import pottedPalmWhiteVaseMarble from "./assets/images/indoorPlants/potted-palm-white-vase-marble.jpeg";
-import terracottaPlantOnTable from "./assets/images/indoorPlants/terracotta-plant-on-table.jpg";
-import terracottaPlantOnTableAlt from "./assets/images/indoorPlants/terracotta-plant-on-table-alt.jpg";
-import whiteVaseMarbleCountertop from "./assets/images/indoorPlants/white-vase-marble-countertop.jpg";
-import yellowRoomPottedPlant from "./assets/images/indoorPlants/yellow-room-potted-plant.jpg";
-import monsteraMinimalist from "./assets/images/indoorPlants/monstera-minimalist.jpg";
-import monsteraTwoToneV1 from "./assets/images/indoorPlants/monstera-two-tone-pot-variant-1.jpg";
-import monsteraTwoToneV2 from "./assets/images/indoorPlants/monstera-two-tone-pot-variant-2.jpg";
-import monsteraTwoToneV3 from "./assets/images/indoorPlants/monstera-two-tone-pot-variant-3.jpg";
-import monsteraTwoTone from "./assets/images/indoorPlants/monstera-two-tone-pot.jpg";
-import redAglaonema from "./assets/images/indoorPlants/red-aglaonema-indoor-plant.jpg";
-import succulentWhitePot from "./assets/images/indoorPlants/succulent-white-ribbed-pot-table.jpg";
-import floweringWhitePot from "./assets/images/indoorPlants/flowering-plant-white-ribbed-pot.jpg";
-import philodendronBeigeStudio from "./assets/images/indoorPlants/philodendron-beige-studio.jpg";
 import aglaonemaSeeds from "./assets/images/seeds/aglaonema.png";
 import anthuriumSeeds from "./assets/images/seeds/anthurium.png";
 import calatheaSeeds from "./assets/images/seeds/calathea.png";
@@ -68,6 +50,211 @@ export const CATEGORY_META: {
   { slug: "seeds", name: "Seeds" },
   { slug: "gardening-tools", name: "Gardening Tools" },
 ];
+
+const indoorPlantImageModules = import.meta.glob<string>(
+  "./assets/images/indoorPlants/*",
+  { eager: true, query: "?url", import: "default" },
+);
+
+function indoorPlantUrl(filename: string): string {
+  const path = `./assets/images/indoorPlants/${filename}`;
+  const url = indoorPlantImageModules[path];
+  if (!url) {
+    throw new Error(`Indoor plant image not found: ${filename}`);
+  }
+  return url;
+}
+
+const INDOOR_PLANT_CATALOG: {
+  filename: string;
+  id: string;
+  name: string;
+  price: number;
+}[] = [
+  {
+    filename: "monstera-two-tone-pot.jpg",
+    id: "monstera-deliciosa",
+    name: "Monstera Deliciosa",
+    price: 42,
+  },
+  {
+    filename: "monstera-two-tone-pot-variant-1.jpg",
+    id: "monstera-two-tone-sage",
+    name: "Monstera Two-Tone Pot",
+    price: 44,
+  },
+  {
+    filename: "monstera-two-tone-pot-variant-2.jpg",
+    id: "monstera-two-tone-cream",
+    name: "Monstera Cream Accent",
+    price: 46,
+  },
+  {
+    filename: "monstera-two-tone-pot-variant-3.jpg",
+    id: "monstera-two-tone-classic",
+    name: "Monstera Classic Pot",
+    price: 45,
+  },
+  {
+    filename: "monstera-minimalist.jpg",
+    id: "monstera-minimalist",
+    name: "Monstera Minimalist",
+    price: 48,
+  },
+  {
+    filename: "terracotta-plant-on-table-alt.jpg",
+    id: "fiddle-leaf-fig",
+    name: "Fiddle Leaf Fig",
+    price: 54,
+  },
+  {
+    filename: "white-vase-marble-countertop.jpg",
+    id: "studio-plant-duo",
+    name: "White Vase Marble Countertop",
+    price: 64,
+  },
+  {
+    filename: "yellow-room-potted-plant.jpg",
+    id: "windowsill-greenery",
+    name: "Yellow Room Potted Plant",
+    price: 52,
+  },
+  {
+    filename: "plant-vase-wall-shadow.jpg",
+    id: "ledge-greenery",
+    name: "Plant in Vase with Wall Shadow",
+    price: 46,
+  },
+  {
+    filename: "potted-flowers-wooden-table.jpg",
+    id: "potted-wooden-accent",
+    name: "Potted Flowers on Wooden Table",
+    price: 44,
+  },
+  {
+    filename: "houseplant-straw-pot-wall.jpg",
+    id: "philodendron-beige",
+    name: "Houseplant in Straw Pot",
+    price: 45,
+  },
+  {
+    filename: "philodendron-beige-studio.jpg",
+    id: "philodendron-studio",
+    name: "Philodendron Studio",
+    price: 41,
+  },
+  {
+    filename: "philodendron-beige.jpg",
+    id: "philodendron-beige-classic",
+    name: "Philodendron Beige",
+    price: 43,
+  },
+  {
+    filename: "red-aglaonema-indoor-plant.jpg",
+    id: "red-aglaonema",
+    name: "Red Aglaonema",
+    price: 36,
+  },
+  {
+    filename: "succulent-white-ribbed-pot-table.jpg",
+    id: "succulent-white-ribbed-pot",
+    name: "Succulent in White Ribbed Pot",
+    price: 28,
+  },
+  {
+    filename: "flowering-plant-white-ribbed-pot.jpg",
+    id: "flowering-white-ribbed-pot",
+    name: "Flowering Indoor Plant",
+    price: 32,
+  },
+  {
+    filename: "potted-palm-white-vase-marble.jpeg",
+    id: "potted-palm-white-vase",
+    name: "Potted Palm in White Vase",
+    price: 58,
+  },
+  {
+    filename: "terracotta-plant-on-table.jpg",
+    id: "terracotta-plant-on-table",
+    name: "Terracotta Plant on Table",
+    price: 38,
+  },
+  {
+    filename: "dining-table-potted-plant.jpg",
+    id: "dining-table-potted-plant",
+    name: "Dining Table Potted Plant",
+    price: 40,
+  },
+  {
+    filename: "potted-plant-on-table.jpg",
+    id: "tabletop-potted-plant",
+    name: "Tabletop Potted Plant",
+    price: 38,
+  },
+  {
+    filename: "potted-wooden-plant.jpeg",
+    id: "potted-wooden-display",
+    name: "Potted Wooden Display",
+    price: 44,
+  },
+  {
+    filename: "wooden-table-plant.jpeg",
+    id: "wooden-table-plant",
+    name: "Wooden Table Plant",
+    price: 50,
+  },
+  {
+    filename: "white-vase-plant.jpeg",
+    id: "studio-white-vase-plant",
+    name: "Studio White Vase Plant",
+    price: 62,
+  },
+  {
+    filename: "windowsill-vase-plant.jpeg",
+    id: "windowsill-vase-plant",
+    name: "Windowsill Vase Plant",
+    price: 48,
+  },
+  {
+    filename: "ledge-vase-plant.jpeg",
+    id: "ledge-vase-plant",
+    name: "Ledge Vase Plant",
+    price: 46,
+  },
+  {
+    filename: "counter-bowl-plant.jpeg",
+    id: "counter-bowl-planter",
+    name: "Counter Bowl Planter",
+    price: 26,
+  },
+  {
+    filename: "blue-pot-plant.jpeg",
+    id: "ceramic-blue-pot-plant",
+    name: "Ceramic Blue Pot Plant",
+    price: 32,
+  },
+  {
+    filename: "variety-of-plants.jpeg",
+    id: "curated-plant-variety",
+    name: "Curated Plant Variety Set",
+    price: 72,
+  },
+  {
+    filename: "minimalist-oak-plant-stand.jpg",
+    id: "minimalist-oak-plant-stand",
+    name: "Minimalist Oak Plant Stand",
+    price: 34,
+  },
+];
+
+const INDOOR_PLANT_PRODUCTS: ShopProduct[] = INDOOR_PLANT_CATALOG.map((plant) => ({
+  id: plant.id,
+  name: plant.name,
+  category: "indoor-plants",
+  categoryLabel: "Indoor Plants",
+  image: indoorPlantUrl(plant.filename),
+  price: plant.price,
+}));
 
 const gardeningToolImageModules = import.meta.glob<string>(
   "./assets/images/gardeningTools/*.png",
@@ -172,126 +359,7 @@ const GARDENING_TOOL_PRODUCTS: ShopProduct[] = GARDENING_TOOL_CATALOG.map((tool)
 }));
 
 export const PRODUCTS: ShopProduct[] = [
-  {
-    id: "monstera-deliciosa",
-    name: "Monstera Deliciosa",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: monsteraTwoTone,
-    price: 42,
-  },
-  {
-    id: "monstera-two-tone-sage",
-    name: "Monstera Two-Tone Pot",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: monsteraTwoToneV1,
-    price: 44,
-  },
-  {
-    id: "monstera-two-tone-cream",
-    name: "Monstera Cream Accent",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: monsteraTwoToneV2,
-    price: 46,
-  },
-  {
-    id: "monstera-two-tone-classic",
-    name: "Monstera Classic Pot",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: monsteraTwoToneV3,
-    price: 45,
-  },
-  {
-    id: "monstera-minimalist",
-    name: "Monstera Minimalist",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: monsteraMinimalist,
-    price: 48,
-  },
-  {
-    id: "fiddle-leaf-fig",
-    name: "Fiddle Leaf Fig",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: terracottaPlantOnTableAlt,
-    price: 54,
-  },
-  {
-    id: "studio-plant-duo",
-    name: "White Vase Marble Countertop",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: whiteVaseMarbleCountertop,
-    price: 64,
-  },
-  {
-    id: "windowsill-greenery",
-    name: "Yellow Room Potted Plant",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: yellowRoomPottedPlant,
-    price: 52,
-  },
-  {
-    id: "ledge-greenery",
-    name: "Plant in Vase with Wall Shadow",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: plantVaseWallShadow,
-    price: 46,
-  },
-  {
-    id: "potted-wooden-accent",
-    name: "Potted Flowers on Wooden Table",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: pottedFlowersWoodenTable,
-    price: 44,
-  },
-  {
-    id: "philodendron-beige",
-    name: "Houseplant in Straw Pot",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: houseplantStrawPotWall,
-    price: 45,
-  },
-  {
-    id: "philodendron-studio",
-    name: "Philodendron Studio",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: philodendronBeigeStudio,
-    price: 41,
-  },
-  {
-    id: "red-aglaonema",
-    name: "Red Aglaonema",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: redAglaonema,
-    price: 36,
-  },
-  {
-    id: "succulent-white-ribbed-pot",
-    name: "Succulent in White Ribbed Pot",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: succulentWhitePot,
-    price: 28,
-  },
-  {
-    id: "flowering-white-ribbed-pot",
-    name: "Flowering Indoor Plant",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: floweringWhitePot,
-    price: 32,
-  },
+  ...INDOOR_PLANT_PRODUCTS,
   {
     id: "tapered-beige-ceramic-pot",
     name: "Tapered Beige Ceramic Pot",
@@ -379,30 +447,6 @@ export const PRODUCTS: ShopProduct[] = [
     categoryLabel: "Accessories",
     image: beigeRoundPlanter,
     price: 25,
-  },
-  {
-    id: "counter-bowl-planter",
-    name: "Potted Palm in White Vase",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: pottedPalmWhiteVaseMarble,
-    price: 58,
-  },
-  {
-    id: "ceramic-blue-pot",
-    name: "Terracotta Plant on Table",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: terracottaPlantOnTable,
-    price: 38,
-  },
-  {
-    id: "potted-plant-table",
-    name: "Dining Table Potted Plant",
-    category: "indoor-plants",
-    categoryLabel: "Indoor Plants",
-    image: diningTablePottedPlant,
-    price: 40,
   },
   {
     id: "seeds-monstera-deliciosa",
