@@ -27,7 +27,7 @@ export default function Checkout() {
           <h1>Thank you for your order, Clara!</h1>
           <p>
             Your plants are being prepared with insulated care. We sent a confirmation to{" "}
-            <strong>clara@greenshop.co</strong>.
+            <strong>clara@greenique.co</strong>.
           </p>
           <button
             type="button"
@@ -86,7 +86,7 @@ export default function Checkout() {
               </div>
               <div className="gs-input-group">
                 <label htmlFor="chk-email">Email address</label>
-                <input id="chk-email" type="email" defaultValue="clara@greenshop.co" required />
+                <input id="chk-email" type="email" defaultValue="clara@greenique.co" required />
               </div>
               <div className="gs-input-group">
                 <label htmlFor="chk-phone">Phone number</label>

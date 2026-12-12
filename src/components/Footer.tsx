@@ -46,52 +46,8 @@ export default function Footer() {
   ]);
   return (
     <div className="footer-wrapper">
-      <div className="footer-container">
-        <div className="plant-footer">
-          <div className="plant-footer-container">
-            <GardenCare />
-            <div className="footer-plant-title">Garden Care</div>
-            <div className="footer-plant-description">
-              We are an online plant shop offering a wide range of cheap and
-              trendy plants
-            </div>
-          </div>
-          <hr />
-          <div className="plant-footer-container">
-            <PlantRevolutionIcon />
-            <div className="footer-plant-title">Plant Revolution</div>
-            <div className="footer-plant-description">
-              {" "}
-              We are an online plant shop offering a wide range of cheap and
-              trendy plants
-            </div>
-          </div>
-          <hr />
-          <div className="plant-footer-container">
-            <WateringGardern />
-            <div className="footer-plant-title">Watering Gardern</div>
-            <div className="footer-plant-description">
-              {" "}
-              We are an online plant shop offering a wide range of cheap and
-              trendy plants
-            </div>
-          </div>
-        </div>
-        <div className="newletter-container">
-          <div className="title">Would you like to join newsletter?</div>
-          <div className="join-button-container">
-            <input type="text" placeholder="Enter your email address..." />
-            <button>Join</button>
-          </div>
-          <div className="newsletter-description">
-            We usually post offers and challenges in newsletter. We’re your
-            online houseplant destination. We offer a wide range of houseplants
-            and accessories shipped directly from our (green)house to yours!{" "}
-          </div>
-        </div>
-      </div>
       <div className="detail-container">
-        <div className="title">Green Shop</div>
+        <div className="title">Greenique</div>
         <div className="location-container">
           <div className="location-icon">
             <LocationIcon />
@@ -104,7 +60,7 @@ export default function Footer() {
           <div className="mail-icon">
             <EmailIcon />
           </div>
-          <div className="contact">contact@greenshop.com</div>
+          <div className="contact">contact@greenique.com</div>
         </div>
         <div className="number-container">
           <div className="number-icon">

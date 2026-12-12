@@ -25,7 +25,7 @@ export default function Login({ onSwitchToRegister, onSuccess }: LoginProps) {
   return (
     <div className="auth-form-panel">
       <div className="auth-form-header">
-        <h1>Sign in to Green Shop</h1>
+        <h1>Sign in to Greenique</h1>
         <p>Enter your email and password to access your account.</p>
       </div>
 
@@ -44,7 +44,7 @@ export default function Login({ onSwitchToRegister, onSuccess }: LoginProps) {
             <input
               id="login-email"
               type="email"
-              placeholder="clara@greenshop.co"
+              placeholder="clara@greenique.co"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
@@ -122,7 +122,7 @@ export default function Login({ onSwitchToRegister, onSuccess }: LoginProps) {
       <div className="auth-divider" />
 
       <p className="auth-switch-text">
-        New to Green Shop?{" "}
+        New to Greenique?{" "}
         <button type="button" className="auth-switch-btn" onClick={onSwitchToRegister}>
           Create an account
         </button>

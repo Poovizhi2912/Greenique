@@ -41,7 +41,7 @@ export default function Register({ onSwitchToLogin, onSuccess }: RegisterProps) 
     <div className="auth-form-panel">
       <div className="auth-form-header">
         <h1>Create your account</h1>
-        <p>Join Green Shop to save your favorite plants and check out faster.</p>
+        <p>Join Greenique to save your favorite plants and check out faster.</p>
       </div>
 
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
@@ -79,7 +79,7 @@ export default function Register({ onSwitchToLogin, onSuccess }: RegisterProps) 
             <input
               id="register-email"
               type="email"
-              placeholder="clara@greenshop.co"
+              placeholder="clara@greenique.co"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
