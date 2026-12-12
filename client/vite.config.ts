@@ -19,4 +19,9 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    // Repo-root `dist/` for hosts (e.g. Vercel) that expect the default output folder.
+    outDir: "../dist",
+    emptyOutDir: true,
+  },
 });

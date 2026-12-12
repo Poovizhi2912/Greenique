@@ -32,6 +32,8 @@ npm run build
 npm run lint
 ```
 
+On npm 11+, **esbuild** and **@parcel/watcher** install scripts are allowlisted in root `package.json` (`allowScripts`). If npm warns about new install scripts after a dependency update, run `npm install-scripts approve <pkg>`.
+
 ## Client ↔ server (later)
 
 - Dev proxy: `/api` → `http://localhost:3001` (see `client/vite.config.ts`)

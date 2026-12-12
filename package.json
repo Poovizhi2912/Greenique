@@ -10,5 +10,9 @@
     "build": "npm run build --workspace=@greenique/client",
     "lint": "npm run lint --workspace=@greenique/client",
     "preview": "npm run preview --workspace=@greenique/client"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "@parcel/watcher": true
   }
 }
