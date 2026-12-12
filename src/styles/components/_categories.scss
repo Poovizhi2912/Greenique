@@ -5,6 +5,10 @@
   gap: 28px;
 
   .categories-wrapper {
+    position: sticky;
+    top: 80px;
+    z-index: 10;
+    align-self: flex-start;
     flex: 0 0 260px;
     background-color: #f8faf7;
     border: 1px dashed #d4ddd6;

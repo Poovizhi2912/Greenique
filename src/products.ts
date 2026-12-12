@@ -9,10 +9,15 @@ import embossedLacePlanter from "./assets/images/accessories/embossed-lace-ceram
 import ribbedBeigePot from "./assets/images/accessories/ribbed-beige-ceramic-pot.png";
 import sageRoundPot from "./assets/images/accessories/sage-round-ceramic-pot.png";
 import beigeRoundPlanter from "./assets/images/accessories/beige-round-ceramic-planter.png";
-import counterBowl from "./assets/images/indoorPlants/counter-bowl-plant.jpeg";
-import bluePot from "./assets/images/indoorPlants/blue-pot-plant.jpeg";
-import ledgeVase from "./assets/images/indoorPlants/ledge-vase-plant.jpeg";
-import minimalistOakStand from "./assets/images/indoorPlants/minimalist-oak-plant-stand.jpg";
+import diningTablePottedPlant from "./assets/images/indoorPlants/dining-table-potted-plant.jpg";
+import houseplantStrawPotWall from "./assets/images/indoorPlants/houseplant-straw-pot-wall.jpg";
+import plantVaseWallShadow from "./assets/images/indoorPlants/plant-vase-wall-shadow.jpg";
+import pottedFlowersWoodenTable from "./assets/images/indoorPlants/potted-flowers-wooden-table.jpg";
+import pottedPalmWhiteVaseMarble from "./assets/images/indoorPlants/potted-palm-white-vase-marble.jpeg";
+import terracottaPlantOnTable from "./assets/images/indoorPlants/terracotta-plant-on-table.jpg";
+import terracottaPlantOnTableAlt from "./assets/images/indoorPlants/terracotta-plant-on-table-alt.jpg";
+import whiteVaseMarbleCountertop from "./assets/images/indoorPlants/white-vase-marble-countertop.jpg";
+import yellowRoomPottedPlant from "./assets/images/indoorPlants/yellow-room-potted-plant.jpg";
 import monsteraMinimalist from "./assets/images/indoorPlants/monstera-minimalist.jpg";
 import monsteraTwoToneV1 from "./assets/images/indoorPlants/monstera-two-tone-pot-variant-1.jpg";
 import monsteraTwoToneV2 from "./assets/images/indoorPlants/monstera-two-tone-pot-variant-2.jpg";
@@ -22,12 +27,6 @@ import redAglaonema from "./assets/images/indoorPlants/red-aglaonema-indoor-plan
 import succulentWhitePot from "./assets/images/indoorPlants/succulent-white-ribbed-pot-table.jpg";
 import floweringWhitePot from "./assets/images/indoorPlants/flowering-plant-white-ribbed-pot.jpg";
 import philodendronBeigeStudio from "./assets/images/indoorPlants/philodendron-beige-studio.jpg";
-import philodendronBeige from "./assets/images/indoorPlants/philodendron-beige.jpg";
-import pottedPlantOnTable from "./assets/images/indoorPlants/potted-plant-on-table.jpg";
-import pottedWooden from "./assets/images/indoorPlants/potted-wooden-plant.jpeg";
-import whiteVasePlant from "./assets/images/indoorPlants/white-vase-plant.jpeg";
-import windowsillVase from "./assets/images/indoorPlants/windowsill-vase-plant.jpeg";
-import woodenTable from "./assets/images/indoorPlants/wooden-table-plant.jpeg";
 import aglaonemaSeeds from "./assets/images/seeds/aglaonema.png";
 import anthuriumSeeds from "./assets/images/seeds/anthurium.png";
 import calatheaSeeds from "./assets/images/seeds/calathea.png";
@@ -69,6 +68,108 @@ export const CATEGORY_META: {
   { slug: "seeds", name: "Seeds" },
   { slug: "gardening-tools", name: "Gardening Tools" },
 ];
+
+const gardeningToolImageModules = import.meta.glob<string>(
+  "./assets/images/gardeningTools/*.png",
+  { eager: true, query: "?url", import: "default" },
+);
+
+function gardeningToolUrl(filename: string): string {
+  const path = `./assets/images/gardeningTools/${filename}`;
+  const url = gardeningToolImageModules[path];
+  if (!url) {
+    throw new Error(`Gardening tool image not found: ${filename}`);
+  }
+  return url;
+}
+
+function gardeningToolId(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+const GARDENING_TOOL_CATALOG: { filename: string; name: string; price: number }[] = [
+  { filename: "Geared Hand Lopping Shears.png", name: "Geared Hand Lopping Shears", price: 45 },
+  {
+    filename: "Rocking Fulcrum Dandelion Weeder.png",
+    name: "Rocking Fulcrum Dandelion Weeder",
+    price: 22,
+  },
+  { filename: "Heavy-Duty Potting Soil Scoop.png", name: "Heavy-Duty Potting Soil Scoop", price: 18 },
+  {
+    filename: "Three-Tine Hand Weeding Fork-steel.png",
+    name: "Three-Tine Hand Weeding Fork (Steel)",
+    price: 24,
+  },
+  {
+    filename: "Three-Tine Hand Weeding Fork.png",
+    name: "Three-Tine Hand Weeding Fork",
+    price: 20,
+  },
+  {
+    filename: "Graduated Transplanter Trowel.png",
+    name: "Graduated Transplanter Trowel",
+    price: 16,
+  },
+  { filename: "Ergonomic Bypass Pruner.png", name: "Ergonomic Bypass Pruner", price: 28 },
+  { filename: "Weed Grubber.png", name: "Weed Grubber", price: 14 },
+  { filename: "Needle-Nose Trimming Snips.png", name: "Needle-Nose Trimming Snips", price: 12 },
+  {
+    filename: "Fulcrum Weeder  Weed Puller.png",
+    name: "Fulcrum Weeder Weed Puller",
+    price: 26,
+  },
+  { filename: "Folding Pruning Hand Saw.png", name: "Folding Pruning Hand Saw", price: 32 },
+  { filename: "Dial Soil Thermometer.png", name: "Dial Soil Thermometer", price: 19 },
+  {
+    filename: "Self-Watering Glass Bulb Spike.png",
+    name: "Self-Watering Glass Bulb Spike",
+    price: 15,
+  },
+  { filename: "Analog Soil Moisture Meter.png", name: "Analog Soil Moisture Meter", price: 24 },
+  { filename: "Copper Watering Wand.png", name: "Copper Watering Wand", price: 34 },
+  { filename: "Riddle.png", name: "Garden Riddle", price: 22 },
+  {
+    filename: "Stainless Steel Potting Soil Scoop.png",
+    name: "Stainless Steel Potting Soil Scoop",
+    price: 20,
+  },
+  { filename: "Dibble.png", name: "Dibble", price: 11 },
+  {
+    filename: "Leather & Canvas Gardening Gloves.png",
+    name: "Leather & Canvas Gardening Gloves",
+    price: 26,
+  },
+  {
+    filename: "Graduated Hand Transplanter.png",
+    name: "Graduated Hand Transplanter",
+    price: 17,
+  },
+  {
+    filename: "Three-Prong Hand Cultivator.png",
+    name: "Three-Prong Hand Cultivator",
+    price: 18,
+  },
+  { filename: "Bypass Pruning Shears.png", name: "Bypass Pruning Shears", price: 27 },
+  { filename: "Spray Bottle.png", name: "Spray Bottle", price: 9 },
+  {
+    filename: "Stainless Steel Garden Hand Trowel.png",
+    name: "Stainless Steel Garden Hand Trowel",
+    price: 19,
+  },
+];
+
+const GARDENING_TOOL_PRODUCTS: ShopProduct[] = GARDENING_TOOL_CATALOG.map((tool) => ({
+  id: gardeningToolId(tool.name),
+  name: tool.name,
+  category: "gardening-tools",
+  categoryLabel: "Gardening Tools",
+  image: gardeningToolUrl(tool.filename),
+  price: tool.price,
+}));
 
 export const PRODUCTS: ShopProduct[] = [
   {
@@ -116,47 +217,47 @@ export const PRODUCTS: ShopProduct[] = [
     name: "Fiddle Leaf Fig",
     category: "indoor-plants",
     categoryLabel: "Indoor Plants",
-    image: woodenTable,
+    image: terracottaPlantOnTableAlt,
     price: 54,
   },
   {
     id: "studio-plant-duo",
-    name: "Studio Plant Duo Set",
+    name: "White Vase Marble Countertop",
     category: "indoor-plants",
     categoryLabel: "Indoor Plants",
-    image: whiteVasePlant,
+    image: whiteVaseMarbleCountertop,
     price: 64,
   },
   {
     id: "windowsill-greenery",
-    name: "Windowsill Greenery",
+    name: "Yellow Room Potted Plant",
     category: "indoor-plants",
     categoryLabel: "Indoor Plants",
-    image: windowsillVase,
+    image: yellowRoomPottedPlant,
     price: 52,
   },
   {
     id: "ledge-greenery",
-    name: "Ledge Greenery",
+    name: "Plant in Vase with Wall Shadow",
     category: "indoor-plants",
     categoryLabel: "Indoor Plants",
-    image: ledgeVase,
+    image: plantVaseWallShadow,
     price: 46,
   },
   {
     id: "potted-wooden-accent",
-    name: "Potted Wooden Accent",
+    name: "Potted Flowers on Wooden Table",
     category: "indoor-plants",
     categoryLabel: "Indoor Plants",
-    image: pottedWooden,
+    image: pottedFlowersWoodenTable,
     price: 44,
   },
   {
     id: "philodendron-beige",
-    name: "Philodendron Beige",
+    name: "Houseplant in Straw Pot",
     category: "indoor-plants",
     categoryLabel: "Indoor Plants",
-    image: philodendronBeige,
+    image: houseplantStrawPotWall,
     price: 45,
   },
   {
@@ -281,27 +382,27 @@ export const PRODUCTS: ShopProduct[] = [
   },
   {
     id: "counter-bowl-planter",
-    name: "Counter Bowl Planter",
+    name: "Potted Palm in White Vase",
     category: "indoor-plants",
     categoryLabel: "Indoor Plants",
-    image: counterBowl,
-    price: 26,
+    image: pottedPalmWhiteVaseMarble,
+    price: 58,
   },
   {
     id: "ceramic-blue-pot",
-    name: "Ceramic Blue Pot",
+    name: "Terracotta Plant on Table",
     category: "indoor-plants",
     categoryLabel: "Indoor Plants",
-    image: bluePot,
-    price: 22,
+    image: terracottaPlantOnTable,
+    price: 38,
   },
   {
     id: "potted-plant-table",
-    name: "Tabletop Potted Plant",
+    name: "Dining Table Potted Plant",
     category: "indoor-plants",
     categoryLabel: "Indoor Plants",
-    image: pottedPlantOnTable,
-    price: 38,
+    image: diningTablePottedPlant,
+    price: 40,
   },
   {
     id: "seeds-monstera-deliciosa",
@@ -415,14 +516,7 @@ export const PRODUCTS: ShopProduct[] = [
     image: chineseMoneyPlantSeeds,
     price: 17.5,
   },
-  {
-    id: "oak-plant-stand",
-    name: "Minimalist Oak Plant Stand",
-    category: "gardening-tools",
-    categoryLabel: "Gardening Tools",
-    image: minimalistOakStand,
-    price: 34,
-  },
+  ...GARDENING_TOOL_PRODUCTS,
 ];
 
 export function getCategoryCounts(): Record<ProductCategory, number> {

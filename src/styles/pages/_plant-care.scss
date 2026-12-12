@@ -1,0 +1,455 @@
+.pc-page {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.pc-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #166534;
+  margin-bottom: 8px;
+}
+
+/* Seasonal planner */
+.pc-planner {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.pc-planner-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    color: #142217;
+    line-height: 1.2;
+  }
+}
+
+.pc-season-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background-color: #f3f4f6;
+  border-radius: 999px;
+}
+
+.pc-season-tab {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &.active {
+    background-color: #166534;
+    color: #ffffff;
+  }
+
+  &:hover:not(.active) {
+    color: #166534;
+  }
+}
+
+.pc-season-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.pc-season-card {
+  background-color: #f4f7f2;
+  border: 1px solid #e6ebe3;
+  border-radius: 12px;
+  padding: 18px 16px;
+
+  h3 {
+    margin: 12px 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #142217;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #556358;
+  }
+}
+
+.pc-feature-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 22px;
+  background-color: #ffffff;
+  border: 1px solid #e6ebe3;
+  border-radius: 14px;
+}
+
+.pc-feature-guide-img {
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: #f4f7f2;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.pc-feature-guide-body {
+  h2 {
+    margin: 12px 0 10px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0 0 20px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #556358;
+    max-width: 520px;
+  }
+}
+
+.pc-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Plant clinic */
+.pc-clinic {
+  background-color: #f4f7f2;
+  border: 1px solid #e6ebe3;
+  border-radius: 16px;
+  padding: 28px 28px 32px;
+}
+
+.pc-clinic-inner {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 380px);
+  gap: 28px;
+  align-items: start;
+}
+
+.pc-clinic-intro {
+  h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #142217;
+  }
+
+  > p {
+    margin: 0 0 20px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #556358;
+    max-width: 420px;
+  }
+}
+
+.pc-symptom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 400px;
+}
+
+.pc-symptom-btn {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #374151;
+  background-color: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+  &.active {
+    border-color: #166534;
+    color: #166534;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 1px #166534;
+  }
+
+  &:hover:not(.active) {
+    border-color: #c5d4c8;
+  }
+}
+
+.pc-diagnosis-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 22px 24px;
+  border: 1px solid #e8ebe6;
+  box-shadow: 0 8px 24px rgba(20, 34, 23, 0.06);
+
+  .pc-diagnosis-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    line-height: 1.4;
+
+    span {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: #142217;
+      margin-top: 4px;
+    }
+  }
+
+  > p {
+    margin: 0 0 16px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #556358;
+  }
+
+  ol {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    li {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #1f2937;
+      padding-left: 4px;
+    }
+  }
+}
+
+/* Species table */
+.pc-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+}
+
+.pc-text-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #166534;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.pc-table-wrap {
+  border: 1px solid #e6ebe3;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.pc-species-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+
+  th,
+  td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #f0f2ef;
+  }
+
+  th {
+    background-color: #fafbf9;
+    font-weight: 600;
+    color: #6b7280;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  td:first-child {
+    font-weight: 600;
+    color: #142217;
+  }
+}
+
+.pc-care-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+
+  &--easy {
+    background-color: #dcebd7;
+    color: #166534;
+  }
+
+  &--moderate {
+    background-color: #f3f4f6;
+    color: #4b5563;
+  }
+
+  &--beginner {
+    background-color: #ecfdf3;
+    color: #15803d;
+  }
+}
+
+/* Care essentials */
+.pc-essentials h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.pc-essentials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.pc-essential-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 18px;
+  background-color: #ffffff;
+  border: 1px solid #e6ebe3;
+  border-radius: 14px;
+  gap: 14px;
+}
+
+.pc-essential-visual {
+  height: 140px;
+  border-radius: 10px;
+  background-color: #f8faf7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  img {
+    max-height: 120px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  &--icon svg {
+    max-height: 100px;
+    width: auto;
+  }
+}
+
+.pc-essential-info {
+  flex: 1;
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #6b7280;
+  }
+}
+
+.pc-essential-card .gs-btn-primary {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 960px) {
+  .pc-season-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pc-clinic-inner,
+  .pc-feature-guide {
+    grid-template-columns: 1fr;
+  }
+
+  .pc-symptom-grid {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .pc-season-cards,
+  .pc-essentials-grid,
+  .pc-symptom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pc-planner-head h1 {
+    font-size: 22px;
+  }
+
+  .pc-season-tabs {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-radius: 12px;
+  }
+
+  .pc-species-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

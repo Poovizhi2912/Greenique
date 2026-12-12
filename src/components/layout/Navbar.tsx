@@ -48,9 +48,6 @@ export default function Navbar() {
         >
           Plant Care
         </button>
-        <a href="#Blogs" onClick={() => setCurrentPage("home")}>
-          Blogs
-        </a>
       </nav>
 
       <div className="right-side-container">
