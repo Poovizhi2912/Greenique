@@ -1,0 +1,1 @@
+export type { ProductCategory, ShopProduct } from "@/data/products";

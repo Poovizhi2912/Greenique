@@ -1,28 +1,28 @@
-import taperedBeigePot from "./assets/images/accessories/tapered-beige-ceramic-pot.png";
-import creamPotDarkRim from "./assets/images/accessories/cream-ceramic-pot-dark-rim.png";
-import honeycombCeramicPot from "./assets/images/accessories/honeycomb-pattern-ceramic-pot.png";
-import beigePlanterSaucer from "./assets/images/accessories/beige-planter-with-saucer.png";
-import ribbedWhitewashPlanter from "./assets/images/accessories/ribbed-whitewash-ceramic-planter.png";
-import classicTerracottaPot from "./assets/images/accessories/classic-terracotta-pot.png";
-import oatmealSpeckledPot from "./assets/images/accessories/oatmeal-speckled-ceramic-pot.png";
-import embossedLacePlanter from "./assets/images/accessories/embossed-lace-ceramic-planter.png";
-import ribbedBeigePot from "./assets/images/accessories/ribbed-beige-ceramic-pot.png";
-import sageRoundPot from "./assets/images/accessories/sage-round-ceramic-pot.png";
-import beigeRoundPlanter from "./assets/images/accessories/beige-round-ceramic-planter.png";
-import aglaonemaSeeds from "./assets/images/seeds/aglaonema.png";
-import anthuriumSeeds from "./assets/images/seeds/anthurium.png";
-import calatheaSeeds from "./assets/images/seeds/calathea.png";
-import chineseMoneyPlantSeeds from "./assets/images/seeds/chinese_money_plant.png";
-import ficusLyrataSeeds from "./assets/images/seeds/ficus_lyrata.png";
-import indoorFernSeeds from "./assets/images/seeds/indoor_fern.png";
-import marantaSeeds from "./assets/images/seeds/maranta.png";
-import monsteraDeliciosaSeeds from "./assets/images/seeds/monstera_deliciosa.png";
-import parlorPalmSeeds from "./assets/images/seeds/parlor_palm.png";
-import peperomiaSeeds from "./assets/images/seeds/peperomia.png";
-import philodendronSeeds from "./assets/images/seeds/philodendron.png";
-import pothosSeeds from "./assets/images/seeds/pothos.png";
-import snakePlantSeeds from "./assets/images/seeds/snake_plant.png";
-import syngoniumSeeds from "./assets/images/seeds/syngonium.png";
+import taperedBeigePot from "../assets/images/accessories/tapered-beige-ceramic-pot.png";
+import creamPotDarkRim from "../assets/images/accessories/cream-ceramic-pot-dark-rim.png";
+import honeycombCeramicPot from "../assets/images/accessories/honeycomb-pattern-ceramic-pot.png";
+import beigePlanterSaucer from "../assets/images/accessories/beige-planter-with-saucer.png";
+import ribbedWhitewashPlanter from "../assets/images/accessories/ribbed-whitewash-ceramic-planter.png";
+import classicTerracottaPot from "../assets/images/accessories/classic-terracotta-pot.png";
+import oatmealSpeckledPot from "../assets/images/accessories/oatmeal-speckled-ceramic-pot.png";
+import embossedLacePlanter from "../assets/images/accessories/embossed-lace-ceramic-planter.png";
+import ribbedBeigePot from "../assets/images/accessories/ribbed-beige-ceramic-pot.png";
+import sageRoundPot from "../assets/images/accessories/sage-round-ceramic-pot.png";
+import beigeRoundPlanter from "../assets/images/accessories/beige-round-ceramic-planter.png";
+import aglaonemaSeeds from "../assets/images/seeds/aglaonema.png";
+import anthuriumSeeds from "../assets/images/seeds/anthurium.png";
+import calatheaSeeds from "../assets/images/seeds/calathea.png";
+import chineseMoneyPlantSeeds from "../assets/images/seeds/chinese_money_plant.png";
+import ficusLyrataSeeds from "../assets/images/seeds/ficus_lyrata.png";
+import indoorFernSeeds from "../assets/images/seeds/indoor_fern.png";
+import marantaSeeds from "../assets/images/seeds/maranta.png";
+import monsteraDeliciosaSeeds from "../assets/images/seeds/monstera_deliciosa.png";
+import parlorPalmSeeds from "../assets/images/seeds/parlor_palm.png";
+import peperomiaSeeds from "../assets/images/seeds/peperomia.png";
+import philodendronSeeds from "../assets/images/seeds/philodendron.png";
+import pothosSeeds from "../assets/images/seeds/pothos.png";
+import snakePlantSeeds from "../assets/images/seeds/snake_plant.png";
+import syngoniumSeeds from "../assets/images/seeds/syngonium.png";
 
 export type ProductCategory =
   | "all"
@@ -52,12 +52,12 @@ export const CATEGORY_META: {
 ];
 
 const indoorPlantImageModules = import.meta.glob<string>(
-  "./assets/images/indoorPlants/*",
+  "../assets/images/indoorPlants/*",
   { eager: true, query: "?url", import: "default" },
 );
 
 function indoorPlantUrl(filename: string): string {
-  const path = `./assets/images/indoorPlants/${filename}`;
+  const path = `../assets/images/indoorPlants/${filename}`;
   const url = indoorPlantImageModules[path];
   if (!url) {
     throw new Error(`Indoor plant image not found: ${filename}`);
@@ -251,12 +251,12 @@ const INDOOR_PLANT_PRODUCTS: ShopProduct[] = INDOOR_PLANT_CATALOG.map((plant) =>
 }));
 
 const gardeningToolImageModules = import.meta.glob<string>(
-  "./assets/images/gardeningTools/*.png",
+  "../assets/images/gardeningTools/*.png",
   { eager: true, query: "?url", import: "default" },
 );
 
 function gardeningToolUrl(filename: string): string {
-  const path = `./assets/images/gardeningTools/${filename}`;
+  const path = `../assets/images/gardeningTools/${filename}`;
   const url = gardeningToolImageModules[path];
   if (!url) {
     throw new Error(`Gardening tool image not found: ${filename}`);

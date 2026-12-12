@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSelectedState } from "../../store";
+import { useSelectedState } from "@/store";
 interface InformationTypes {
   name: string;
   type?: string;

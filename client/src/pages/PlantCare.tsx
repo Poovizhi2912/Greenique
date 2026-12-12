@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import repottingImg from "../assets/images/indoorPlants/potted-wooden-plant.jpeg";
 import sageRibbedPot from "../assets/images/accessories/ribbed-beige-ceramic-pot.png";
 import { WateringGardern } from "../assets/icons/Icons";
-import { useNavigationState } from "../store";
+import { useNavigationState } from "@/store";
 
 type Season = "Spring" | "Summer" | "Autumn" | "Winter";
 

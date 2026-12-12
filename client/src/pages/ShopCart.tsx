@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigationState } from "../store";
+import { useNavigationState } from "@/store";
 import monsteraImg from "../assets/images/indoorPlants/monstera-two-tone-pot.jpg";
 import herbImg from "../assets/images/indoorPlants/potted-plant-on-table.jpg";
 import wateringImg from "../assets/images/indoorPlants/minimalist-oak-plant-stand.jpg";

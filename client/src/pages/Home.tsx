@@ -1,5 +1,5 @@
 import heroImage from "../assets/images/indoorPlants/variety-of-plants.jpeg";
-import { useNavigationState } from "../store";
+import { useNavigationState } from "@/store";
 
 export default function Home() {
   const { setCurrentPage } = useNavigationState();

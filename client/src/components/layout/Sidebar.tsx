@@ -1,4 +1,3 @@
-import { type JSX } from "react";
 import {
   AccountDetailsIcon,
   AddressIcon,
@@ -8,15 +7,11 @@ import {
   ReportsIcon,
   SupportIcon,
   WishlistIcon,
-  type IconProps,
-} from "../../assets/icons/Icons";
-import { useSelectedState } from "../../store";
+} from "@/assets/icons/Icons";
+import { useSelectedState } from "@/store";
+import type { listType } from "@/types";
 
-export interface listType {
-  id: number;
-  name: string;
-  icon?: ({ active }: IconProps) => JSX.Element;
-}
+export type { listType };
 export default function Sidebar() {
   const lists = [
     {

@@ -1,13 +1,13 @@
-import Categories from "./components/Categories";
-import Footer from "./components/Footer";
-import Navbar from "./components/layout/Navbar";
-import Checkout from "./pages/Checkout";
-import Home from "./pages/Home";
-import Page from "./pages/Page";
-import PlantCare from "./pages/PlantCare";
-import ShopCart from "./pages/ShopCart";
-import { useLoginState, useNavigationState } from "./store";
-import "./styles/main.scss";
+import Categories from "@/components/Categories";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/layout/Navbar";
+import Checkout from "@/pages/Checkout";
+import Home from "@/pages/Home";
+import Page from "@/pages/Page";
+import PlantCare from "@/pages/PlantCare";
+import ShopCart from "@/pages/ShopCart";
+import { useLoginState, useNavigationState } from "@/store";
+import "@/styles/main.scss";
 
 function App() {
   const { isLoggedIn } = useLoginState();

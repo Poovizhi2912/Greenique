@@ -5,8 +5,8 @@ import {
   filterProductsByCategory,
   getCategoryCounts,
   type ProductCategory,
-} from "../products";
-import { useNavigationState } from "../store";
+} from "@/api/products";
+import { useNavigationState } from "@/store";
 
 const Categories = () => {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>("all");

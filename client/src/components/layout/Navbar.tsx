@@ -1,5 +1,5 @@
 import { CartIcon, LogInIcon, SearchIcon } from "../../assets/icons/Icons";
-import { useLoginState, useNavigationState } from "../../store";
+import { useLoginState, useNavigationState } from "@/store";
 
 export default function Navbar() {
   const { isLoggedIn, setIsLoggedIn } = useLoginState();
