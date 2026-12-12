@@ -276,7 +276,7 @@ export function ReportsIcon({ active }: IconProps) {
     </svg>
   );
 }
-export function LogOutIcon({ active }: IconProps) {
+export function LogOutIcon(_props: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
