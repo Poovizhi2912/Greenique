@@ -1,10 +1,17 @@
 import { CartIcon, LogInIcon, SearchIcon } from "../../assets/icons/Icons";
-import { selectCartItemCount, useCartState, useLoginState, useNavigationState } from "@/store";
+import {
+  selectCartItemCount,
+  useBlogNavigation,
+  useCartState,
+  useLoginState,
+  useNavigationState,
+} from "@/store";
 
 export default function Navbar() {
   const { isLoggedIn, setIsLoggedIn } = useLoginState();
   const { currentPage, setCurrentPage } = useNavigationState();
   const cartCount = useCartState((state) => selectCartItemCount(state.items));
+  const closeBlogArticle = useBlogNavigation((state) => state.closeArticle);
 
   return (
     <header className="nav-bar-wrapper">
@@ -48,6 +55,16 @@ export default function Navbar() {
           onClick={() => setCurrentPage("plant-care")}
         >
           Plant Care
+        </button>
+        <button
+          type="button"
+          className={currentPage === "blogs" ? "active" : ""}
+          onClick={() => {
+            closeBlogArticle();
+            setCurrentPage("blogs");
+          }}
+        >
+          Blogs
         </button>
       </nav>
 
