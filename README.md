@@ -8,17 +8,9 @@ Monorepo layout for the Greenique storefront. The React client lives in `client/
 GreenShop/
 ├── client/                 # Vite + React storefront
 │   └── src/
-│       ├── app/            # App shell
-│       ├── api/            # HTTP layer (stubs → real backend later)
-│       ├── data/           # Local catalog seed (products.ts)
-│       ├── store/          # Zustand UI state
-│       ├── types/          # Shared TypeScript types
-│       ├── components/
-│       ├── pages/
-│       ├── assets/
-│       └── styles/
 ├── server/                 # Reserved for future API
-└── package.json            # npm workspaces (client today)
+├── package.json            # Root build script for Vercel (repo root)
+└── vercel.json             # Repo-root deploy (recommended on Vercel)
 ```
 
 ## Scripts
@@ -32,22 +24,25 @@ npm run build
 npm run lint
 ```
 
-Production build output: `client/dist/`.
+From repo root (same build as Vercel):
+
+```bash
+npm ci --prefix client --include=dev
+npm run build
+```
+
+Production build output: **`dist/`** at repo root (Vite `outDir` in `client/vite.config.ts`).
 
 ### Vercel
 
-Deploy from **`client/`** only (this repo has `client/vercel.json`, no root `vercel.json`).
+Clear **Install / Build / Output** overrides in the dashboard so `vercel.json` applies.
 
-**Project → Settings → Build & Deployment**
+| Root Directory | Config | Install | Output |
+|----------------|--------|---------|--------|
+| **empty** (repo root) | `/vercel.json` | `npm ci --prefix client --include=dev` | **`dist`** |
+| **`client`** | `client/vercel.json` | `npm ci --include=dev` | **`dist`** — set Vite `outDir` to `"dist"` if you use this mode |
 
-| Setting | Value |
-|---------|--------|
-| **Root Directory** | `client` |
-| **Install Command** | **must be empty** — not `npm install --prefix client` |
-| **Build Command** | **empty** (uses `npm run build`) |
-| **Output Directory** | **`dist`** |
-
-If the log shows `Running "install" command: npm install --prefix client` and `client/client/package.json`, the **Install Command override** in the dashboard (or an old cached setting) is still set. Clear it, save, redeploy.
+`--include=dev` is required so **TypeScript** and **Vite** install on Vercel (`tsc: command not found` means devDependencies were skipped).
 
 The `cache-dir` npm warning is harmless.
 

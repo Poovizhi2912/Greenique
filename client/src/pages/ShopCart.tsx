@@ -2,22 +2,11 @@ import { useState } from "react";
 import { useCartState, useNavigationState } from "@/store";
 import { formatInr } from "@/utils/currency";
 import monsteraImg from "../assets/images/indoorPlants/monstera-two-tone-pot.jpg";
-import potImg from "../assets/images/indoorPlants/counter-bowl-plant.jpeg";
-
 const POT_OPTIONS = [
   { label: '4" Nursery', price: 2300 },
   { label: '6" Ceramic', price: 3499 },
   { label: '8" Floor', price: 5699 },
 ];
-
-const ACCESSORY_SAGE_POT = {
-  id: "sage-pot",
-  name: "Sage Ribbed Pot",
-  subtitle: "Accessories · Ceramic Planter",
-  sku: "GS-POT-11",
-  price: 1999,
-  image: potImg,
-};
 
 export default function ShopCart() {
   const { setCurrentPage } = useNavigationState();
@@ -46,10 +35,6 @@ export default function ShopCart() {
       quantity: 1,
       image: monsteraImg,
     });
-  };
-
-  const handleAddAccessory = () => {
-    addItem({ ...ACCESSORY_SAGE_POT, quantity: 1 });
   };
 
   const handleApplyCoupon = () => {
