@@ -2,7 +2,9 @@ import { useMemo, useState } from "react";
 import repottingImg from "../assets/images/indoorPlants/potted-wooden-plant.jpeg";
 import sageRibbedPot from "../assets/images/accessories/ribbed-beige-ceramic-pot.png";
 import { WateringGardern } from "../assets/icons/Icons";
-import { useNavigationState } from "@/store";
+import { useCartState, useNavigationState } from "@/store";
+import { formatInr, usdToInr } from "@/utils/currency";
+import wateringCanImg from "../assets/images/indoorPlants/minimalist-oak-plant-stand.jpg";
 
 type Season = "Spring" | "Summer" | "Autumn" | "Winter";
 
@@ -361,7 +363,35 @@ export default function PlantCare() {
     [activeSymptom],
   );
 
+  const addItem = useCartState((state) => state.addItem);
+
   const goToShop = () => setCurrentPage("shop");
+
+  const addWateringCan = () => {
+    addItem({
+      id: "gooseneck-watering-can",
+      name: "Gooseneck Watering Can",
+      subtitle: "Gardening · Matte Forest Green (1L)",
+      sku: "GS-GAR-03",
+      price: usdToInr(34),
+      quantity: 1,
+      image: wateringCanImg,
+    });
+    goToShop();
+  };
+
+  const addSagePot = () => {
+    addItem({
+      id: "sage-ribbed-pot",
+      name: "Sage Ribbed Ceramic Pot",
+      subtitle: "Accessories · With drainage hole & saucer",
+      sku: "GS-POT-11",
+      price: usdToInr(24),
+      quantity: 1,
+      image: sageRibbedPot,
+    });
+    goToShop();
+  };
 
   return (
     <div className="gs-page-container pc-page">
@@ -505,9 +535,9 @@ export default function PlantCare() {
             </div>
             <div className="pc-essential-info">
               <h3>Gooseneck Watering Can</h3>
-              <p>Precision soil-level watering · $34.00</p>
+              <p>Precision soil-level watering · {formatInr(usdToInr(34))}</p>
             </div>
-            <button type="button" className="gs-btn-primary" onClick={goToShop}>
+            <button type="button" className="gs-btn-primary" onClick={addWateringCan}>
               Add to Cart
             </button>
           </article>
@@ -518,9 +548,9 @@ export default function PlantCare() {
             </div>
             <div className="pc-essential-info">
               <h3>Sage Ribbed Ceramic Pot</h3>
-              <p>With drainage hole &amp; saucer · $24.00</p>
+              <p>With drainage hole &amp; saucer · {formatInr(usdToInr(24))}</p>
             </div>
-            <button type="button" className="gs-btn-primary" onClick={goToShop}>
+            <button type="button" className="gs-btn-primary" onClick={addSagePot}>
               Add to Cart
             </button>
           </article>

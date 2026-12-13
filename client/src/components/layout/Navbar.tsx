@@ -1,9 +1,10 @@
 import { CartIcon, LogInIcon, SearchIcon } from "../../assets/icons/Icons";
-import { useLoginState, useNavigationState } from "@/store";
+import { selectCartItemCount, useCartState, useLoginState, useNavigationState } from "@/store";
 
 export default function Navbar() {
   const { isLoggedIn, setIsLoggedIn } = useLoginState();
   const { currentPage, setCurrentPage } = useNavigationState();
+  const cartCount = useCartState((state) => selectCartItemCount(state.items));
 
   return (
     <header className="nav-bar-wrapper">
@@ -72,7 +73,7 @@ export default function Navbar() {
               onClick={() => setCurrentPage("shop")}
             >
               <CartIcon />
-              <span className="nav-cart-badge">4</span>
+              {cartCount > 0 && <span className="nav-cart-badge">{cartCount}</span>}
             </button>
           </>
         )}

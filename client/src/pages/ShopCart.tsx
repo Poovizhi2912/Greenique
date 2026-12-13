@@ -1,60 +1,28 @@
 import { useState } from "react";
-import { useNavigationState } from "@/store";
+import { useCartState, useNavigationState } from "@/store";
+import { formatInr } from "@/utils/currency";
 import monsteraImg from "../assets/images/indoorPlants/monstera-two-tone-pot.jpg";
-import herbImg from "../assets/images/indoorPlants/potted-plant-on-table.jpg";
-import wateringImg from "../assets/images/indoorPlants/minimalist-oak-plant-stand.jpg";
 import potImg from "../assets/images/indoorPlants/counter-bowl-plant.jpeg";
 
-interface CartItemData {
-  id: string;
-  name: string;
-  subtitle: string;
-  sku: string;
-  price: number;
-  quantity: number;
-  image: string;
-}
-
-const INITIAL_CART: CartItemData[] = [
-  {
-    id: "monstera",
-    name: "Monstera Deliciosa",
-    subtitle: 'Indoor Plants · 6" Ceramic Pot',
-    sku: "GS-MON-06",
-    price: 42.0,
-    quantity: 1,
-    image: monsteraImg,
-  },
-  {
-    id: "herb-kit",
-    name: "Heirloom Herb Seed Kit",
-    subtitle: "Seeds · Basil, Mint & Rosemary",
-    sku: "GS-SED-14",
-    price: 18.5,
-    quantity: 2,
-    image: herbImg,
-  },
-  {
-    id: "watering-can",
-    name: "Gooseneck Watering Can",
-    subtitle: "Gardening · Matte Forest Green (1L)",
-    sku: "GS-GAR-03",
-    price: 34.0,
-    quantity: 1,
-    image: wateringImg,
-  },
-];
-
 const POT_OPTIONS = [
-  { label: '4" Nursery', price: 28.0 },
-  { label: '6" Ceramic', price: 42.0 },
-  { label: '8" Floor', price: 68.0 },
+  { label: '4" Nursery', price: 2300 },
+  { label: '6" Ceramic', price: 3499 },
+  { label: '8" Floor', price: 5699 },
 ];
+
+const ACCESSORY_SAGE_POT = {
+  id: "sage-pot",
+  name: "Sage Ribbed Pot",
+  subtitle: "Accessories · Ceramic Planter",
+  sku: "GS-POT-11",
+  price: 1999,
+  image: potImg,
+};
 
 export default function ShopCart() {
   const { setCurrentPage } = useNavigationState();
+  const { items: cartItems, addItem, updateQuantity, removeItem } = useCartState();
   const [selectedPot, setSelectedPot] = useState(1);
-  const [cartItems, setCartItems] = useState<CartItemData[]>(INITIAL_CART);
   const [coupon, setCoupon] = useState("");
   const [discountRate, setDiscountRate] = useState(0);
   const [couponMsg, setCouponMsg] = useState("");
@@ -63,66 +31,25 @@ export default function ShopCart() {
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const discount = subtotal * discountRate;
   const taxable = subtotal - discount;
-  const tax = taxable * 0.08;
+  const tax = taxable * 0.18;
   const total = taxable + tax;
-
-  const updateQty = (id: string, delta: number) => {
-    setCartItems((prev) =>
-      prev
-        .map((item) =>
-          item.id === id ? { ...item, quantity: Math.max(0, item.quantity + delta) } : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  };
-
-  const removeItem = (id: string) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id));
-  };
 
   const handleAddFeatured = () => {
     const pot = POT_OPTIONS[selectedPot];
-    setCartItems((prev) => {
-      const existing = prev.find((i) => i.id === `monstera-${pot.label}`);
-      if (existing) {
-        return prev.map((i) =>
-          i.id === `monstera-${pot.label}` ? { ...i, quantity: i.quantity + 1 } : i
-        );
-      }
-      return [
-        ...prev,
-        {
-          id: `monstera-${pot.label}`,
-          name: "Monstera Deliciosa",
-          subtitle: `Indoor Plants · ${pot.label} Pot`,
-          sku: "GS-MON-06",
-          price: pot.price,
-          quantity: 1,
-          image: monsteraImg,
-        },
-      ];
+    const id = `monstera-${pot.label}`;
+    addItem({
+      id,
+      name: "Monstera Deliciosa",
+      subtitle: `Indoor Plants · ${pot.label} Pot`,
+      sku: "GS-MON-06",
+      price: pot.price,
+      quantity: 1,
+      image: monsteraImg,
     });
   };
 
   const handleAddAccessory = () => {
-    setCartItems((prev) => {
-      const existing = prev.find((i) => i.id === "sage-pot");
-      if (existing) {
-        return prev.map((i) => (i.id === "sage-pot" ? { ...i, quantity: i.quantity + 1 } : i));
-      }
-      return [
-        ...prev,
-        {
-          id: "sage-pot",
-          name: "Sage Ribbed Pot",
-          subtitle: "Accessories · Ceramic Planter",
-          sku: "GS-POT-11",
-          price: 24.0,
-          quantity: 1,
-          image: potImg,
-        },
-      ];
-    });
+    addItem({ ...ACCESSORY_SAGE_POT, quantity: 1 });
   };
 
   const handleApplyCoupon = () => {
@@ -149,7 +76,6 @@ export default function ShopCart() {
         <strong>Shopping Cart</strong>
       </nav>
 
-      {/* Featured Product Banner */}
       <section className="gs-featured-card">
         <div className="gs-featured-image-wrap">
           <img src={monsteraImg} alt="Monstera Deliciosa" />
@@ -186,7 +112,7 @@ export default function ShopCart() {
 
             <div className="gs-price-block">
               <span className="gs-option-label">Price</span>
-              <span className="gs-featured-price">${POT_OPTIONS[selectedPot].price.toFixed(2)}</span>
+              <span className="gs-featured-price">{formatInr(POT_OPTIONS[selectedPot].price)}</span>
             </div>
           </div>
 
@@ -205,48 +131,60 @@ export default function ShopCart() {
         </div>
       </section>
 
-      {/* Cart & Totals Grid */}
       <div className="gs-cart-grid">
         <div className="gs-cart-left">
           <div className="gs-cart-header">
             <h2>Your Cart ({totalItems} items)</h2>
-            <span className="gs-free-shipping">Free shipping unlocked</span>
+            {totalItems > 0 && <span className="gs-free-shipping">Free shipping unlocked</span>}
           </div>
 
           <div className="gs-cart-list">
-            {cartItems.map((item) => (
-              <div key={item.id} className="gs-cart-item">
-                <img src={item.image} alt={item.name} className="gs-cart-thumb" />
-                <div className="gs-cart-item-info">
-                  <h3>{item.name}</h3>
-                  <p>{item.subtitle}</p>
-                  <span>SKU: {item.sku}</span>
-                </div>
+            {cartItems.length === 0 ? (
+              <p className="gs-cart-empty">
+                Your cart is empty. Add items using <strong>Add to Cart</strong> above or from the
+                home catalog.
+              </p>
+            ) : (
+              cartItems.map((item) => (
+                <div key={item.id} className="gs-cart-item">
+                  <img src={item.image} alt={item.name} className="gs-cart-thumb" />
+                  <div className="gs-cart-item-info">
+                    <h3>{item.name}</h3>
+                    <p>{item.subtitle}</p>
+                    <span>SKU: {item.sku}</span>
+                  </div>
 
-                <div className="gs-qty-control">
-                  <button type="button" onClick={() => updateQty(item.id, -1)} aria-label="Decrease quantity">
-                    −
+                  <div className="gs-qty-control">
+                    <button
+                      type="button"
+                      onClick={() => updateQuantity(item.id, -1)}
+                      aria-label="Decrease quantity"
+                    >
+                      −
+                    </button>
+                    <span>{item.quantity}</span>
+                    <button
+                      type="button"
+                      onClick={() => updateQuantity(item.id, 1)}
+                      aria-label="Increase quantity"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <div className="gs-cart-item-price">{formatInr(item.price * item.quantity)}</div>
+
+                  <button
+                    type="button"
+                    className="gs-remove-btn"
+                    onClick={() => removeItem(item.id)}
+                    aria-label={`Remove ${item.name}`}
+                  >
+                    🗑
                   </button>
-                  <span>{item.quantity}</span>
-                  <button type="button" onClick={() => updateQty(item.id, 1)} aria-label="Increase quantity">
-                    +
-                  </button>
                 </div>
-
-                <div className="gs-cart-item-price">
-                  ${(item.price * item.quantity).toFixed(2)}
-                </div>
-
-                <button
-                  type="button"
-                  className="gs-remove-btn"
-                  onClick={() => removeItem(item.id)}
-                  aria-label={`Remove ${item.name}`}
-                >
-                  🗑
-                </button>
-              </div>
-            ))}
+              ))
+            )}
           </div>
 
           <div className="gs-accessories-section">
@@ -256,7 +194,7 @@ export default function ShopCart() {
                 <img src={potImg} alt="Sage Ribbed Pot" />
                 <div>
                   <strong>Sage Ribbed Pot</strong>
-                  <span>$24.00</span>
+                  <span>{formatInr(ACCESSORY_SAGE_POT.price)}</span>
                 </div>
               </div>
               <button type="button" className="gs-btn-outline-sm" onClick={handleAddAccessory}>
@@ -288,12 +226,12 @@ export default function ShopCart() {
           <div className="gs-totals-rows">
             <div>
               <span>Subtotal</span>
-              <strong>${subtotal.toFixed(2)}</strong>
+              <strong>{formatInr(subtotal)}</strong>
             </div>
             {discount > 0 && (
               <div>
                 <span>Discount (10%)</span>
-                <strong className="gs-green-text">−${discount.toFixed(2)}</strong>
+                <strong className="gs-green-text">−{formatInr(discount)}</strong>
               </div>
             )}
             <div>
@@ -301,19 +239,20 @@ export default function ShopCart() {
               <strong className="gs-green-text">Free</strong>
             </div>
             <div>
-              <span>Estimated Tax</span>
-              <strong>${tax.toFixed(2)}</strong>
+              <span>GST (18%)</span>
+              <strong>{formatInr(tax)}</strong>
             </div>
           </div>
 
           <div className="gs-total-final">
             <span>Total</span>
-            <strong>${total.toFixed(2)}</strong>
+            <strong>{formatInr(total)}</strong>
           </div>
 
           <button
             type="button"
             className="gs-btn-primary gs-full-width"
+            disabled={cartItems.length === 0}
             onClick={() => setCurrentPage("checkout")}
           >
             Proceed to Buy Now →

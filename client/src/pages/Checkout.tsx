@@ -1,17 +1,18 @@
 import { useState, type FormEvent } from "react";
-import { useNavigationState } from "@/store";
-import monsteraImg from "../assets/images/indoorPlants/monstera-two-tone-pot.jpg";
-import herbImg from "../assets/images/indoorPlants/potted-plant-on-table.jpg";
-import wateringImg from "../assets/images/indoorPlants/minimalist-oak-plant-stand.jpg";
+import { useCartState, useNavigationState } from "@/store";
+import { formatInr, usdToInr } from "@/utils/currency";
+
+const EXPRESS_SHIPPING_INR = usdToInr(12);
 
 export default function Checkout() {
+  const { items } = useCartState();
   const { setCurrentPage } = useNavigationState();
   const [deliveryMethod, setDeliveryMethod] = useState<"standard" | "express">("standard");
   const [orderPlaced, setOrderPlaced] = useState(false);
 
-  const shippingCost = deliveryMethod === "express" ? 12.0 : 0.0;
-  const subtotal = 113.0;
-  const tax = 9.04;
+  const shippingCost = deliveryMethod === "express" ? EXPRESS_SHIPPING_INR : 0;
+  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const tax = subtotal * 0.18;
   const total = subtotal + shippingCost + tax;
 
   const handleSubmit = (e: FormEvent) => {
@@ -44,6 +45,20 @@ export default function Checkout() {
     );
   }
 
+  if (items.length === 0) {
+    return (
+      <div className="gs-page-container">
+        <div className="gs-checkout-success">
+          <h1>Your cart is empty</h1>
+          <p>Add items from the shop before checkout.</p>
+          <button type="button" className="gs-btn-primary" onClick={() => setCurrentPage("shop")}>
+            Go to Shop
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="gs-page-container">
       <div className="gs-checkout-header">
@@ -68,7 +83,6 @@ export default function Checkout() {
 
       <form className="gs-checkout-grid" onSubmit={handleSubmit}>
         <div className="gs-checkout-left">
-          {/* 1. Shipping Address */}
           <section className="gs-checkout-card">
             <div className="gs-card-title">
               <span className="gs-step-num">1</span>
@@ -84,43 +98,34 @@ export default function Checkout() {
                 <label htmlFor="chk-lname">Last name</label>
                 <input id="chk-lname" type="text" defaultValue="Vance" required />
               </div>
-              <div className="gs-input-group">
-                <label htmlFor="chk-email">Email address</label>
-                <input id="chk-email" type="email" defaultValue="clara@greenique.co" required />
-              </div>
-              <div className="gs-input-group">
-                <label htmlFor="chk-phone">Phone number</label>
-                <input id="chk-phone" type="tel" defaultValue="(415) 890-3412" required />
-              </div>
             </div>
 
             <div className="gs-input-group">
-              <label htmlFor="chk-street">Street address</label>
-              <input
-                id="chk-street"
-                type="text"
-                defaultValue="742 Evergreen Terrace, Apt 4B"
-                required
-              />
+              <label htmlFor="chk-email">Email address</label>
+              <input id="chk-email" type="email" defaultValue="clara@greenique.co" required />
+            </div>
+
+            <div className="gs-input-group">
+              <label htmlFor="chk-address">Street address</label>
+              <input id="chk-address" type="text" defaultValue="124 Bloomfield Avenue" required />
             </div>
 
             <div className="gs-form-grid-3">
               <div className="gs-input-group">
                 <label htmlFor="chk-city">City</label>
-                <input id="chk-city" type="text" defaultValue="San Francisco" required />
+                <input id="chk-city" type="text" defaultValue="Brookhaven" required />
               </div>
               <div className="gs-input-group">
                 <label htmlFor="chk-state">State</label>
-                <input id="chk-state" type="text" defaultValue="CA" required />
+                <input id="chk-state" type="text" defaultValue="GA" required />
               </div>
               <div className="gs-input-group">
-                <label htmlFor="chk-zip">ZIP code</label>
-                <input id="chk-zip" type="text" defaultValue="94107" required />
+                <label htmlFor="chk-zip">ZIP</label>
+                <input id="chk-zip" type="text" defaultValue="30319" required />
               </div>
             </div>
           </section>
 
-          {/* 2. Delivery Method */}
           <section className="gs-checkout-card">
             <div className="gs-card-title">
               <span className="gs-step-num">2</span>
@@ -158,7 +163,7 @@ export default function Checkout() {
                 <div className="gs-delivery-info">
                   <div className="gs-delivery-top">
                     <strong>Express Botanical Air</strong>
-                    <span>$12.00</span>
+                    <span>{formatInr(EXPRESS_SHIPPING_INR)}</span>
                   </div>
                   <p>Climate-controlled · Next business day</p>
                 </div>
@@ -166,14 +171,10 @@ export default function Checkout() {
             </div>
           </section>
 
-          {/* 3. Payment Details */}
           <section className="gs-checkout-card">
-            <div className="gs-card-title-row">
-              <div className="gs-card-title">
-                <span className="gs-step-num">3</span>
-                <h2>Payment Details</h2>
-              </div>
-              <span className="gs-encrypted-badge">Encrypted Checkout</span>
+            <div className="gs-card-title">
+              <span className="gs-step-num">3</span>
+              <h2>Payment Details</h2>
             </div>
 
             <div className="gs-input-group">
@@ -199,63 +200,48 @@ export default function Checkout() {
           </section>
         </div>
 
-        {/* Right Order Summary */}
         <aside className="gs-order-summary">
           <h2>Your Order</h2>
 
           <div className="gs-order-items">
-            <div className="gs-order-item">
-              <img src={monsteraImg} alt="Monstera Deliciosa" />
-              <div>
-                <strong>Monstera Deliciosa</strong>
-                <span>6&quot; Ceramic Pot · Qty 1</span>
+            {items.map((item) => (
+              <div key={item.id} className="gs-order-item">
+                <img src={item.image} alt={item.name} />
+                <div>
+                  <strong>{item.name}</strong>
+                  <span>
+                    {item.subtitle} · Qty {item.quantity}
+                  </span>
+                </div>
+                <b>{formatInr(item.price * item.quantity)}</b>
               </div>
-              <b>$42.00</b>
-            </div>
-
-            <div className="gs-order-item">
-              <img src={herbImg} alt="Heirloom Herb Seed Kit" />
-              <div>
-                <strong>Heirloom Herb Seed Kit</strong>
-                <span>Seeds · Qty 2</span>
-              </div>
-              <b>$37.00</b>
-            </div>
-
-            <div className="gs-order-item">
-              <img src={wateringImg} alt="Gooseneck Watering Can" />
-              <div>
-                <strong>Gooseneck Watering Can</strong>
-                <span>Forest Green · Qty 1</span>
-              </div>
-              <b>$34.00</b>
-            </div>
+            ))}
           </div>
 
           <div className="gs-totals-rows">
             <div>
               <span>Subtotal</span>
-              <strong>${subtotal.toFixed(2)}</strong>
+              <strong>{formatInr(subtotal)}</strong>
             </div>
             <div>
               <span>Shipping</span>
               <strong className={shippingCost === 0 ? "gs-green-text" : ""}>
-                {shippingCost === 0 ? "Free" : `$${shippingCost.toFixed(2)}`}
+                {shippingCost === 0 ? "Free" : formatInr(shippingCost)}
               </strong>
             </div>
             <div>
-              <span>Estimated Tax</span>
-              <strong>${tax.toFixed(2)}</strong>
+              <span>GST (18%)</span>
+              <strong>{formatInr(tax)}</strong>
             </div>
           </div>
 
           <div className="gs-total-final">
             <span>Total</span>
-            <strong>${total.toFixed(2)}</strong>
+            <strong>{formatInr(total)}</strong>
           </div>
 
           <button type="submit" className="gs-btn-primary gs-full-width">
-            Place Order &amp; Pay ${total.toFixed(2)}
+            Place Order &amp; Pay {formatInr(total)}
           </button>
 
           <p className="gs-guarantee-text">30-Day Healthy Plant Arrival Guarantee</p>

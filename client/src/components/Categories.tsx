@@ -6,11 +6,13 @@ import {
   getCategoryCounts,
   type ProductCategory,
 } from "@/api/products";
-import { useNavigationState } from "@/store";
+import { useCartState, useNavigationState } from "@/store";
+import { formatInr, usdToInr } from "@/utils/currency";
 
 const Categories = () => {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>("all");
   const { setCurrentPage } = useNavigationState();
+  const addItem = useCartState((state) => state.addItem);
 
   const counts = useMemo(() => getCategoryCounts(), []);
   const visibleProducts = useMemo(
@@ -50,11 +52,22 @@ const Categories = () => {
                 <p className="plant-category-tag">{product.categoryLabel}</p>
                 <h4 className="plant-name">{product.name}</h4>
                 <div className="plant-card-footer">
-                  <span className="plant-price">${product.price.toFixed(2)}</span>
+                  <span className="plant-price">{formatInr(usdToInr(product.price))}</span>
                   <button
                     type="button"
                     className="plant-add-btn"
-                    onClick={() => setCurrentPage("shop")}
+                    onClick={() => {
+                      addItem({
+                        id: product.id,
+                        name: product.name,
+                        subtitle: product.categoryLabel,
+                        sku: product.id.toUpperCase(),
+                        price: usdToInr(product.price),
+                        quantity: 1,
+                        image: product.image,
+                      });
+                      setCurrentPage("shop");
+                    }}
                   >
                     <CartIcon />
                     Add
