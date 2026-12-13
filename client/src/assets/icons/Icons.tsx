@@ -49,6 +49,32 @@ export function CartIcon() {
     </svg>
   );
 }
+
+export function PlantCareIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      aria-hidden
+    >
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+        d="M12 21c-4-3.5-7-7.2-7-11a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 3.8-3 7.5-7 11z"
+      />
+      <path
+        fill="currentColor"
+        d="M12 11.2c.8-1.4.8-2.4 0-3.6-1 1.6-1 2.8 0 3.6z"
+        opacity="0.35"
+      />
+    </svg>
+  );
+}
 export function LogInIcon() {
   return (
     <svg

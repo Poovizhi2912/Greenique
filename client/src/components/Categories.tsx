@@ -1,18 +1,19 @@
 import { useMemo, useState } from "react";
-import { CartIcon } from "../assets/icons/Icons";
+import { CartIcon, PlantCareIcon } from "../assets/icons/Icons";
 import {
   CATEGORY_META,
   filterProductsByCategory,
   getCategoryCounts,
   type ProductCategory,
 } from "@/api/products";
-import { useCartState, useNavigationState } from "@/store";
+import { useCartState, useNavigationState, usePlantCareFocus } from "@/store";
 import { formatInr, usdToInr } from "@/utils/currency";
 
 const Categories = () => {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>("all");
   const { setCurrentPage } = useNavigationState();
   const addItem = useCartState((state) => state.addItem);
+  const openPlantCareFor = usePlantCareFocus((state) => state.openPlantCareFor);
 
   const counts = useMemo(() => getCategoryCounts(), []);
   const visibleProducts = useMemo(
@@ -53,25 +54,45 @@ const Categories = () => {
                 <h4 className="plant-name">{product.name}</h4>
                 <div className="plant-card-footer">
                   <span className="plant-price">{formatInr(usdToInr(product.price))}</span>
-                  <button
-                    type="button"
-                    className="plant-add-btn"
-                    onClick={() => {
-                      addItem({
-                        id: product.id,
-                        name: product.name,
-                        subtitle: product.categoryLabel,
-                        sku: product.id.toUpperCase(),
-                        price: usdToInr(product.price),
-                        quantity: 1,
-                        image: product.image,
-                      });
-                      setCurrentPage("shop");
-                    }}
-                  >
-                    <CartIcon />
-                    Add
-                  </button>
+                  <div className="plant-card-actions">
+                    {product.category === "indoor-plants" && (
+                      <button
+                        type="button"
+                        className="plant-care-btn"
+                        aria-label={`Plant care for ${product.name}`}
+                        title="Plant care"
+                        onClick={() => {
+                          openPlantCareFor({
+                            id: product.id,
+                            name: product.name,
+                            image: product.image,
+                          });
+                          setCurrentPage("plant-care");
+                        }}
+                      >
+                        <PlantCareIcon />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="plant-add-btn"
+                      onClick={() => {
+                        addItem({
+                          id: product.id,
+                          name: product.name,
+                          subtitle: product.categoryLabel,
+                          sku: product.id.toUpperCase(),
+                          price: usdToInr(product.price),
+                          quantity: 1,
+                          image: product.image,
+                        });
+                        setCurrentPage("shop");
+                      }}
+                    >
+                      <CartIcon />
+                      Add
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}

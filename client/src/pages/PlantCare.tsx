@@ -1,10 +1,13 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import repottingImg from "../assets/images/indoorPlants/potted-wooden-plant.jpeg";
-import sageRibbedPot from "../assets/images/accessories/ribbed-beige-ceramic-pot.png";
 import { WateringGardern } from "../assets/icons/Icons";
-import { useCartState, useNavigationState } from "@/store";
+import {
+  DEFAULT_ESSENTIALS,
+  getPlantCareGuide,
+  type CareEssentialProduct,
+} from "@/data/plantCareGuides";
+import { useCartState, useNavigationState, usePlantCareFocus } from "@/store";
 import { formatInr, usdToInr } from "@/utils/currency";
-import wateringCanImg from "../assets/images/indoorPlants/minimalist-oak-plant-stand.jpg";
 
 type Season = "Spring" | "Summer" | "Autumn" | "Winter";
 
@@ -354,8 +357,23 @@ function ClinicIcon() {
 
 export default function PlantCare() {
   const { setCurrentPage } = useNavigationState();
+  const focusedPlant = usePlantCareFocus((state) => state.focusedPlant);
+  const clearFocusedPlant = usePlantCareFocus((state) => state.clearFocusedPlant);
   const [activeSeason, setActiveSeason] = useState<Season>("Spring");
   const [activeSymptom, setActiveSymptom] = useState<SymptomId>("yellowing");
+
+  const plantGuide = useMemo(
+    () => (focusedPlant ? getPlantCareGuide(focusedPlant) : null),
+    [focusedPlant],
+  );
+
+  const careEssentials = plantGuide?.essentials ?? DEFAULT_ESSENTIALS;
+
+  useEffect(() => {
+    if (plantGuide) {
+      setActiveSymptom(plantGuide.suggestedSymptom);
+    }
+  }, [plantGuide]);
 
   const season = SEASON_CONTENT[activeSeason];
   const diagnosis = useMemo(
@@ -367,39 +385,58 @@ export default function PlantCare() {
 
   const goToShop = () => setCurrentPage("shop");
 
-  const addWateringCan = () => {
+  const addEssentialToCart = (essential: CareEssentialProduct) => {
     addItem({
-      id: "gooseneck-watering-can",
-      name: "Gooseneck Watering Can",
-      subtitle: "Gardening · Matte Forest Green (1L)",
-      sku: "GS-GAR-03",
-      price: usdToInr(34),
+      id: essential.cartId,
+      name: essential.name,
+      subtitle: essential.subtitle,
+      sku: essential.sku,
+      price: usdToInr(essential.priceUsd),
       quantity: 1,
-      image: wateringCanImg,
-    });
-    goToShop();
-  };
-
-  const addSagePot = () => {
-    addItem({
-      id: "sage-ribbed-pot",
-      name: "Sage Ribbed Ceramic Pot",
-      subtitle: "Accessories · With drainage hole & saucer",
-      sku: "GS-POT-11",
-      price: usdToInr(24),
-      quantity: 1,
-      image: sageRibbedPot,
+      image: essential.image,
     });
     goToShop();
   };
 
   return (
     <div className="gs-page-container pc-page">
+      {focusedPlant && plantGuide && (
+        <section className="pc-plant-focus" aria-labelledby="pc-plant-focus-title">
+          <img src={focusedPlant.image} alt="" className="pc-plant-focus-img" />
+          <div className="pc-plant-focus-body">
+            <span className="pc-eyebrow">SELECTED PLANT</span>
+            <h1 id="pc-plant-focus-title">Care for {focusedPlant.name}</h1>
+            <p className="pc-plant-focus-tagline">{plantGuide.tagline}</p>
+            <ul className="pc-plant-focus-tips">
+              {plantGuide.careTips.map((tip) => (
+                <li key={tip}>{tip}</li>
+              ))}
+            </ul>
+            <div className="pc-plant-focus-meta">
+              <span>
+                <strong>Light:</strong> {plantGuide.species.light}
+              </span>
+              <span>
+                <strong>Water:</strong> {plantGuide.species.watering}
+              </span>
+              <span>
+                <strong>Humidity:</strong> {plantGuide.species.humidity}
+              </span>
+            </div>
+            <button type="button" className="pc-text-link" onClick={clearFocusedPlant}>
+              View general plant care
+            </button>
+          </div>
+        </section>
+      )}
+
       <section className="pc-planner">
         <div className="pc-planner-head">
           <div>
             <span className="pc-eyebrow">SEASONAL CARE CALENDAR</span>
-            <h1>Year-Round Plant Care Planner</h1>
+            <h1>
+              {focusedPlant ? `${focusedPlant.name} — seasonal rhythm` : "Year-Round Plant Care Planner"}
+            </h1>
           </div>
           <div className="pc-season-tabs" role="tablist" aria-label="Season">
             {SEASONS.map((seasonName) => (
@@ -429,7 +466,7 @@ export default function PlantCare() {
 
         <article className="pc-feature-guide">
           <div className="pc-feature-guide-img">
-            <img src={season.guideImage} alt="" />
+            <img src={focusedPlant?.image ? focusedPlant?.image : season.guideImage} alt="" />
           </div>
           <div className="pc-feature-guide-body">
             <span className="gs-badge-green">{season.guideTag}</span>
@@ -506,6 +543,24 @@ export default function PlantCare() {
               </tr>
             </thead>
             <tbody>
+              {plantGuide && (
+                <tr className="pc-species-row--focus">
+                  <td>
+                    <strong>{focusedPlant?.name}</strong>
+                    <span className="pc-species-you">Your plant</span>
+                  </td>
+                  <td>{plantGuide.species.light}</td>
+                  <td>{plantGuide.species.watering}</td>
+                  <td>{plantGuide.species.humidity}</td>
+                  <td>
+                    <span
+                      className={`pc-care-pill pc-care-pill--${plantGuide.species.level.toLowerCase()}`}
+                    >
+                      {plantGuide.species.level}
+                    </span>
+                  </td>
+                </tr>
+              )}
               {SPECIES_ROWS.map((row) => (
                 <tr key={row.plant}>
                   <td>{row.plant}</td>
@@ -527,33 +582,39 @@ export default function PlantCare() {
       </section>
 
       <section className="pc-essentials">
-        <h2>Recommended Care Essentials</h2>
+        <h2>
+          {focusedPlant
+            ? `Recommended for ${focusedPlant.name}`
+            : "Recommended Care Essentials"}
+        </h2>
         <div className="pc-essentials-grid">
-          <article className="pc-essential-card">
-            <div className="pc-essential-visual pc-essential-visual--icon">
-              <WateringGardern />
-            </div>
-            <div className="pc-essential-info">
-              <h3>Gooseneck Watering Can</h3>
-              <p>Precision soil-level watering · {formatInr(usdToInr(34))}</p>
-            </div>
-            <button type="button" className="gs-btn-primary" onClick={addWateringCan}>
-              Add to Cart
-            </button>
-          </article>
-
-          <article className="pc-essential-card">
-            <div className="pc-essential-visual">
-              <img src={sageRibbedPot} alt="Sage ribbed ceramic pot" />
-            </div>
-            <div className="pc-essential-info">
-              <h3>Sage Ribbed Ceramic Pot</h3>
-              <p>With drainage hole &amp; saucer · {formatInr(usdToInr(24))}</p>
-            </div>
-            <button type="button" className="gs-btn-primary" onClick={addSagePot}>
-              Add to Cart
-            </button>
-          </article>
+          {careEssentials.map((essential) => (
+            <article key={essential.cartId} className="pc-essential-card">
+              <div
+                className={`pc-essential-visual${essential.cartId === "gooseneck-watering-can" ? " pc-essential-visual--icon" : ""
+                  }`}
+              >
+                {essential.cartId === "gooseneck-watering-can" ? (
+                  <WateringGardern />
+                ) : (
+                  <img src={essential.image} alt="" />
+                )}
+              </div>
+              <div className="pc-essential-info">
+                <h3>{essential.name}</h3>
+                <p>
+                  {essential.blurb} · {formatInr(usdToInr(essential.priceUsd))}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="gs-btn-primary"
+                onClick={() => addEssentialToCart(essential)}
+              >
+                Add to Cart
+              </button>
+            </article>
+          ))}
         </div>
       </section>
     </div>
