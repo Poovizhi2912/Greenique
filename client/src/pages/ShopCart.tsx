@@ -187,21 +187,6 @@ export default function ShopCart() {
             )}
           </div>
 
-          <div className="gs-accessories-section">
-            <h3>Pair with Accessories</h3>
-            <div className="gs-accessory-card">
-              <div className="gs-accessory-left">
-                <img src={potImg} alt="Sage Ribbed Pot" />
-                <div>
-                  <strong>Sage Ribbed Pot</strong>
-                  <span>{formatInr(ACCESSORY_SAGE_POT.price)}</span>
-                </div>
-              </div>
-              <button type="button" className="gs-btn-outline-sm" onClick={handleAddAccessory}>
-                + Add
-              </button>
-            </div>
-          </div>
         </div>
 
         <aside className="gs-cart-totals">

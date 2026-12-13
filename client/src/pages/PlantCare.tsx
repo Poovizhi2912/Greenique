@@ -3,10 +3,11 @@ import repottingImg from "../assets/images/indoorPlants/potted-wooden-plant.jpeg
 import { WateringGardern } from "../assets/icons/Icons";
 import {
   DEFAULT_ESSENTIALS,
+  getBlogArticleIdForPlant,
   getPlantCareGuide,
   type CareEssentialProduct,
 } from "@/data/plantCareGuides";
-import { useCartState, useNavigationState, usePlantCareFocus } from "@/store";
+import { useBlogNavigation, useCartState, useNavigationState, usePlantCareFocus } from "@/store";
 import { formatInr, usdToInr } from "@/utils/currency";
 
 type Season = "Spring" | "Summer" | "Autumn" | "Winter";
@@ -382,8 +383,15 @@ export default function PlantCare() {
   );
 
   const addItem = useCartState((state) => state.addItem);
+  const openArticleForPlant = useBlogNavigation((state) => state.openArticleForPlant);
 
   const goToShop = () => setCurrentPage("shop");
+
+  const handleReadFullGuide = () => {
+    const articleId = getBlogArticleIdForPlant(focusedPlant);
+    openArticleForPlant(articleId, focusedPlant);
+    setCurrentPage("blogs");
+  };
 
   const addEssentialToCart = (essential: CareEssentialProduct) => {
     addItem({
@@ -473,7 +481,7 @@ export default function PlantCare() {
             <h2>{season.guideTitle}</h2>
             <p>{season.guideBody}</p>
             <div className="pc-feature-actions">
-              <button type="button" className="gs-btn-primary">
+              <button type="button" className="gs-btn-primary" onClick={handleReadFullGuide}>
                 Read Full Guide
               </button>
               <button type="button" className="gs-btn-outline" onClick={goToShop}>

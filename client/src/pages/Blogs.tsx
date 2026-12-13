@@ -5,7 +5,7 @@ import { CartIcon } from "../assets/icons/Icons";
 
 export default function Blogs() {
   const { setCurrentPage } = useNavigationState();
-  const { activeArticleId, openArticle, closeArticle } = useBlogNavigation();
+  const { activeArticleId, articlePlantContext, openArticle, closeArticle } = useBlogNavigation();
   const addItem = useCartState((state) => state.addItem);
 
   const article = activeArticleId ? getBlogPost(activeArticleId) : null;
@@ -38,6 +38,11 @@ export default function Blogs() {
 
         <div className="blog-article-layout">
           <article className="blog-article-main">
+            {articlePlantContext && (
+              <p className="blog-article-plant-context">
+                Full guide for <strong>{articlePlantContext.name}</strong> (from Plant Care)
+              </p>
+            )}
             <span className="gs-badge-green">
               {article.featured ? "Featured Story" : "Story"} · {article.readTimeMin} min read
             </span>
@@ -46,7 +51,10 @@ export default function Blogs() {
               {article.author} – {article.authorRole} · {article.published}
             </p>
             <div className="blog-article-hero">
-              <img src={article.heroImage} alt="" />
+              <img
+                src={articlePlantContext?.image ?? article.heroImage}
+                alt=""
+              />
             </div>
             <p className="blog-article-intro">{article.intro}</p>
 

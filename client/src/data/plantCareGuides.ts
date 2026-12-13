@@ -228,6 +228,35 @@ export function getPlantCareGuide(focus: PlantCareFocus): PlantCareGuide {
   return { profileKey, ...template };
 }
 
+const PROFILE_BLOG_ARTICLE: Record<string, string> = {
+  "tropical-climber": "monstera-fiddle-schedule",
+  "low-water": "monstera-fiddle-schedule",
+  succulent: "repotting-guide",
+  "palm-tropical": "monstera-fiddle-schedule",
+  "colorful-foliage": "repotting-guide",
+  "general-houseplant": "repotting-guide",
+};
+
+/** Blog article to open from Plant Care “Read full guide” for a catalog plant. */
+export function getBlogArticleIdForPlant(focus: PlantCareFocus | null): string {
+  if (!focus) {
+    return "repotting-guide";
+  }
+
+  const name = focus.name.toLowerCase();
+  if (
+    name.includes("herb") ||
+    name.includes("gypsophila") ||
+    name.includes("bromeliad") ||
+    name.includes("geranium")
+  ) {
+    return "windowsill-herbs";
+  }
+
+  const profileKey = resolveProfileKey(focus.id, focus.name);
+  return PROFILE_BLOG_ARTICLE[profileKey] ?? "repotting-guide";
+}
+
 export const DEFAULT_ESSENTIALS: CareEssentialProduct[] = [
   CARE_CATALOG.wateringCan,
   CARE_CATALOG.sagePot,
