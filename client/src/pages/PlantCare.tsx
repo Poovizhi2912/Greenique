@@ -273,13 +273,14 @@ function SeasonIcon({ type }: { type: SeasonCard["icon"] }) {
       return (
         <svg {...common}>
           <path
-            d="M12 3c-4 4-7 7-7 10.5a7 7 0 0 0 14 0C19 10 16 7 12 3z"
+            d="M8 18l4-11 4 11H8z"
             stroke="#166534"
             strokeWidth="1.6"
+            strokeLinejoin="round"
             fill="#e8f5e9"
           />
           <path
-            d="M12 8v8M9 11l3-3 3 3"
+            d="M9.5 14.5h5M10.5 12h3"
             stroke="#166534"
             strokeWidth="1.4"
             strokeLinecap="round"

@@ -65,12 +65,15 @@ export function PlantCareIcon() {
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth="1.5"
-        d="M12 21c-4-3.5-7-7.2-7-11a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 3.8-3 7.5-7 11z"
+        d="M12 18V10M9.5 18h5M10 18l.75-2.5h2.5L14 18M8 18h8"
       />
       <path
-        fill="currentColor"
-        d="M12 11.2c.8-1.4.8-2.4 0-3.6-1 1.6-1 2.8 0 3.6z"
-        opacity="0.35"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+        d="M12 10V7M9.5 10c-2.5-1.5-3.5-4.5-2-6.5 1.25 1.5 2 3.5 4.5 6.5M14.5 10c2.5-1.5 3.5-4.5 2-6.5-1.25 1.5-2 3.5-4.5 6.5"
       />
     </svg>
   );
