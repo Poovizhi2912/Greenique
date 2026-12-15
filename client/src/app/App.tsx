@@ -1,5 +1,4 @@
-import Categories from "@/components/Categories";
-import Footer from "@/components/Footer";
+import Categories from "@/components/Categories";2
 import Navbar from "@/components/layout/Navbar";
 import Checkout from "@/pages/Checkout";
 import Home from "@/pages/Home";
@@ -31,7 +30,6 @@ function App() {
       {currentPage === "checkout" && <Checkout />}
       {currentPage === "plant-care" && <PlantCare />}
       {currentPage === "blogs" && <Blogs />}
-      <Footer />
     </div>
   );
 }
