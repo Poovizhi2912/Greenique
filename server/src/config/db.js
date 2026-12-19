@@ -8,6 +8,6 @@ export async function connectDB() {
     );
   }
 
-  await mongoose.connect(uri);
+  await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
   console.log("MongoDB connected");
 }
