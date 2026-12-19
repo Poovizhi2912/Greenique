@@ -1,11 +1,18 @@
+import type { AuthUser } from "@/api/auth";
 import { create } from "zustand";
 
 interface AuthState {
+  user: AuthUser | null;
   isLoggedIn: boolean;
-  setIsLoggedIn: (value: boolean) => void;
+  authReady: boolean;
+  setUser: (user: AuthUser | null) => void;
+  setAuthReady: (value: boolean) => void;
 }
 
 export const useLoginState = create<AuthState>((set) => ({
+  user: null,
   isLoggedIn: false,
-  setIsLoggedIn: (value) => set({ isLoggedIn: value }),
+  authReady: false,
+  setUser: (user) => set({ user, isLoggedIn: Boolean(user) }),
+  setAuthReady: (value) => set({ authReady: value }),
 }));

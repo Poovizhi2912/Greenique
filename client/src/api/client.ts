@@ -22,7 +22,16 @@ export async function apiClient<T>(path: string, init?: RequestInit): Promise<T>
 
   if (!response.ok) {
     const body = await response.text();
-    throw new ApiError(body || response.statusText, response.status);
+    let message = body || response.statusText;
+    try {
+      const parsed = JSON.parse(body) as { message?: string };
+      if (parsed.message) {
+        message = parsed.message;
+      }
+    } catch {
+      // keep raw body
+    }
+    throw new ApiError(message, response.status);
   }
 
   if (response.status === 204) {

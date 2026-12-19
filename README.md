@@ -8,7 +8,7 @@ Monorepo layout for the Greenique storefront. The React client lives in `client/
 GreenShop/
 ├── client/                 # Vite + React storefront
 │   └── src/
-├── server/                 # Reserved for future API
+├── server/                 # Express + MongoDB API
 ├── package.json            # Root build script for Vercel (repo root)
 └── vercel.json             # Repo-root deploy (recommended on Vercel)
 ```
@@ -48,8 +48,38 @@ The `cache-dir` npm warning is harmless.
 
 On npm 11+, **esbuild** and **@parcel/watcher** install scripts are allowlisted in `client/package.json` (`allowScripts`).
 
-## Client ↔ server (later)
+## Server (auth API)
+
+From `server/`:
+
+```bash
+cp .env.example .env   # set MONGODB_URI and JWT_SECRET
+npm install
+npm run dev            # http://localhost:3001
+```
+
+Auth routes (mounted under `/api`):
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/auth/register` | Create account (`firstName`, `lastName`, `email`, `password`) |
+| POST | `/api/auth/login` | Sign in |
+| POST | `/api/auth/logout` | Clear session cookie |
+| GET | `/api/auth/me` | Current user (JWT in `httpOnly` cookie) |
+
+Cart routes (require sign-in cookie):
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/cart` | Load saved cart for the user |
+| PUT | `/api/cart` | Replace cart items (`{ items: [...] }`) |
+| POST | `/api/cart/items` | Add or increment one item |
+| PATCH | `/api/cart/items/:id` | Set quantity (`{ quantity }`, `0` removes) |
+| DELETE | `/api/cart/items/:id` | Remove line item |
+| POST | `/api/cart/coupon` | Apply coupon (demo: `GREEN10`) |
+
+## Client ↔ server
 
 - Dev proxy: `/api` → `http://localhost:3001` (see `client/vite.config.ts`)
 - Optional env: `VITE_API_URL` for production API base URL
-- Wire `src/api/*.ts` to `apiClient()` when `server/` is implemented
+- Auth client: `client/src/api/auth.ts`

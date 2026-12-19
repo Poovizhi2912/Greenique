@@ -1,4 +1,5 @@
-import { CartIcon, LogInIcon, SearchIcon } from "../../assets/icons/Icons";
+import { logout } from "@/api/auth";
+import { CartIcon, SearchIcon } from "../../assets/icons/Icons";
 import {
   selectCartItemCount,
   useBlogNavigation,
@@ -6,12 +7,60 @@ import {
   useLoginState,
   useNavigationState,
 } from "@/store";
+import { useEffect, useRef, useState } from "react";
+
+function SettingsIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+    </svg>
+  );
+}
 
 export default function Navbar() {
-  const { isLoggedIn, setIsLoggedIn } = useLoginState();
+  const { user, setUser } = useLoginState();
   const { currentPage, setCurrentPage } = useNavigationState();
   const cartCount = useCartState((state) => selectCartItemCount(state.items));
+  const setCartItems = useCartState((state) => state.setItems);
   const closeBlogArticle = useBlogNavigation((state) => state.closeArticle);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  const displayName =
+    [user?.firstName, user?.lastName].filter(Boolean).join(" ").trim() || user?.email || "Account";
+  const initials = displayName
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
+    }
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    return () => document.removeEventListener("mousedown", handlePointerDown);
+  }, [menuOpen]);
+
+  const handleLogout = async () => {
+    setMenuOpen(false);
+    try {
+      await logout();
+    } catch (err) {
+      console.error(err);
+    }
+    setCartItems([]);
+    setUser(null);
+    setCurrentPage("home");
+  };
 
   return (
     <header className="nav-bar-wrapper">
@@ -95,14 +144,38 @@ export default function Navbar() {
           </>
         )}
 
-        <button
-          type="button"
-          className="nav-login-btn"
-          onClick={() => setIsLoggedIn(!isLoggedIn)}
-        >
-          <LogInIcon />
-          Login
-        </button>
+        <div className="nav-user" ref={menuRef}>
+          <button
+            type="button"
+            className={`nav-user-btn${currentPage === "account" ? " active" : ""}`}
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            aria-label={`${displayName} settings`}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="nav-user-avatar" aria-hidden="true">
+              {initials}
+            </span>
+            <SettingsIcon />
+          </button>
+          {menuOpen && (
+            <div className="nav-user-menu" role="menu">
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setCurrentPage("account");
+                }}
+              >
+                Settings
+              </button>
+              <button type="button" role="menuitem" className="nav-user-logout" onClick={handleLogout}>
+                Log out
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

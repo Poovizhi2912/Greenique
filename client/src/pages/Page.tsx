@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useLoginState } from "@/store";
 import Login from "./Login";
 import Register from "./Register";
 import plantImage from "../assets/images/indoorPlants/monstera-two-tone-pot.jpg";
@@ -8,14 +7,13 @@ type SelectedType = "Login" | "Register";
 
 export default function Page() {
   const [selectedState, setSelectedState] = useState<SelectedType>("Login");
-  const { setIsLoggedIn } = useLoginState();
 
   const isLogin = selectedState === "Login";
 
   return (
     <div className="auth-page">
       <header className="auth-topbar">
-        <div className="auth-brand" onClick={() => setIsLoggedIn(false)}>
+        <div className="auth-brand">
           <span className="auth-brand-badge" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
@@ -24,18 +22,6 @@ export default function Page() {
           </span>
           <span className="auth-brand-text">GREENIQUE</span>
         </div>
-
-        <button
-          type="button"
-          className="auth-back-btn"
-          onClick={() => setIsLoggedIn(false)}
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <line x1="19" y1="12" x2="5" y2="12" />
-            <polyline points="12 19 5 12 12 5" />
-          </svg>
-          Back to Shop
-        </button>
       </header>
 
       <main className="auth-main">
@@ -73,15 +59,9 @@ export default function Page() {
 
           <section className="auth-form-section">
             {isLogin ? (
-              <Login
-                onSwitchToRegister={() => setSelectedState("Register")}
-                onSuccess={() => setIsLoggedIn(false)}
-              />
+              <Login onSwitchToRegister={() => setSelectedState("Register")} />
             ) : (
-              <Register
-                onSwitchToLogin={() => setSelectedState("Login")}
-                onSuccess={() => setIsLoggedIn(false)}
-              />
+              <Register onSwitchToLogin={() => setSelectedState("Login")} />
             )}
           </section>
         </div>

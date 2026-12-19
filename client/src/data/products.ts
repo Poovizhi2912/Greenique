@@ -137,12 +137,12 @@ const INDOOR_PLANT_CATALOG: {
     name: "ZZ Plant",
     price: 45,
   },
-  {
-    filename: "philodendron-beige-studio.jpg",
-    id: "philodendron-studio",
-    name: "Monstera Deliciosa",
-    price: 41,
-  },
+  // {
+  //   filename: "philodendron-beige-studio.jpg",
+  //   id: "philodendron-studio",
+  //   name: "Monstera Deliciosa",
+  //   price: 41,
+  // },
   {
     filename: "philodendron-beige.jpg",
     id: "philodendron-beige-classic",

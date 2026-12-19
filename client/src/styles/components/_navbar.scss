@@ -120,22 +120,106 @@
             justify-content: center;
         }
 
-        .nav-login-btn {
-            padding: 8px 16px;
+        .nav-user {
+            position: relative;
+        }
+
+        .nav-user-btn {
+            padding: 6px 10px 6px 6px;
             display: inline-flex;
             align-items: center;
-            background-color: #166534;
-            color: #ffffff;
-            gap: 6px;
-            border-radius: 8px;
-            font-size: 13.5px;
+            gap: 8px;
+            background-color: #f0f5ee;
+            color: #166534;
+            border: 1px solid #d7e4d4;
+            border-radius: 999px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.15s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
 
-            &:hover {
-                background-color: #14532d;
+            &:hover,
+            &.active {
+                background-color: #e4efe0;
+                border-color: #166534;
             }
+        }
+
+        .nav-user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: #166534;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .nav-user-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 160px;
+            padding: 6px;
+            background-color: #ffffff;
+            border: 1px solid #e6ebe3;
+            border-radius: 10px;
+            box-shadow: 0 10px 24px rgba(17, 41, 23, 0.12);
+            display: flex;
+            flex-direction: column;
+            z-index: 60;
+
+            button {
+                width: 100%;
+                padding: 8px 10px;
+                background: transparent;
+                color: #374151;
+                border: none;
+                border-radius: 7px;
+                text-align: left;
+                font-size: 13px;
+                font-weight: 500;
+                cursor: pointer;
+
+                &:hover {
+                    background-color: #f0f5ee;
+                    color: #166534;
+                }
+            }
+
+            .nav-user-logout {
+                color: #b42318;
+
+                &:hover {
+                    background-color: #fef3f2;
+                    color: #b42318;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-bar-wrapper {
+        padding: 0 14px;
+
+        .nav-bar-container {
+            gap: 12px;
+        }
+
+        .right-side-container {
+            gap: 8px;
+        }
+
+        .nav-user-name {
+            display: none;
+        }
+
+        .nav-user-btn {
+            padding: 4px 8px 4px 4px;
         }
     }
 }

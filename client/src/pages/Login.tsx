@@ -1,25 +1,39 @@
+import { login } from "@/api/auth";
+import { ApiError } from "@/api/client";
+import { useCartState, useLoginState } from "@/store";
 import { useState, type FormEvent } from "react";
 
 interface LoginProps {
   onSwitchToRegister: () => void;
-  onSuccess: () => void;
 }
 
-export default function Login({ onSwitchToRegister, onSuccess }: LoginProps) {
+export default function Login({ onSwitchToRegister }: LoginProps) {
+  const setUser = useLoginState((state) => state.setUser);
+  const mergeGuestCartOnLogin = useCartState((state) => state.mergeGuestCartOnLogin);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [keepSignedIn, setKeepSignedIn] = useState(true);
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !password.trim()) {
       setError("Please enter both your email address and password.");
       return;
     }
     setError("");
-    onSuccess();
+    setSubmitting(true);
+    try {
+      const user = await login({ email: email.trim(), password });
+      setUser(user);
+      await mergeGuestCartOnLogin();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not sign in. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -109,7 +123,7 @@ export default function Login({ onSwitchToRegister, onSuccess }: LoginProps) {
           <span>Keep me signed in on this device</span>
         </label>
 
-        <button type="submit" className="auth-submit-btn">
+        <button type="submit" className="auth-submit-btn" disabled={submitting}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
             <polyline points="10 17 15 12 10 7" />

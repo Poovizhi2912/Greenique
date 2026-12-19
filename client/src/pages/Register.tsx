@@ -1,11 +1,26 @@
+import { register } from "@/api/auth";
+import { ApiError } from "@/api/client";
+import { useCartState, useLoginState } from "@/store";
 import { useState, type FormEvent } from "react";
+
+function splitFullName(fullName: string): { firstName: string; lastName: string } {
+  const parts = fullName.trim().split(/\s+/);
+  if (parts.length === 1) {
+    return { firstName: parts[0], lastName: parts[0] };
+  }
+  return {
+    firstName: parts[0],
+    lastName: parts.slice(1).join(" "),
+  };
+}
 
 interface RegisterProps {
   onSwitchToLogin: () => void;
-  onSuccess: () => void;
 }
 
-export default function Register({ onSwitchToLogin, onSuccess }: RegisterProps) {
+export default function Register({ onSwitchToLogin }: RegisterProps) {
+  const setUser = useLoginState((state) => state.setUser);
+  const mergeGuestCartOnLogin = useCartState((state) => state.mergeGuestCartOnLogin);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -14,8 +29,9 @@ export default function Register({ onSwitchToLogin, onSuccess }: RegisterProps) 
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !password || !confirmPassword) {
       setError("Please fill in all required fields.");
@@ -34,7 +50,22 @@ export default function Register({ onSwitchToLogin, onSuccess }: RegisterProps) 
       return;
     }
     setError("");
-    onSuccess();
+    setSubmitting(true);
+    const { firstName, lastName } = splitFullName(fullName);
+    try {
+      const user = await register({
+        firstName,
+        lastName,
+        email: email.trim(),
+        password,
+      });
+      setUser(user);
+      await mergeGuestCartOnLogin();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not create account. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -176,7 +207,7 @@ export default function Register({ onSwitchToLogin, onSuccess }: RegisterProps) 
           </span>
         </label>
 
-        <button type="submit" className="auth-submit-btn">
+        <button type="submit" className="auth-submit-btn" disabled={submitting}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
             <circle cx="8.5" cy="7" r="4" />
